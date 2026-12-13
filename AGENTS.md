@@ -19,5 +19,6 @@ translations and installers. Read `PLAN.md` (what it is and what comes when) bef
 - Words: Cimiento (capital C in prose; the logo is lowercase), app, component, variant, workbench, theme, translation,
   installer, recording, step.
 - Brand: the files in `brand/` are copied from the brand book; never redraw or edit them.
+- `site/` is vimagox.co/cimiento, published by CI from `main` with the favicon and logos from `brand/`.
 - Commits: one line with the general idea, no trailers, the GitHub no-reply email in this repository's git config.
 - LF line endings.

@@ -90,8 +90,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
+      # Java 8 bytecode whatever JDK compiles it: the one Gradle runs on
       - name: The command line
-        run: ./gradlew :cimiento:installDist -Porg.gradle.java.installations.auto-download=false
+        run: ./gradlew :cimiento:installDist -Pcimiento.java=21 -Porg.gradle.java.installations.auto-download=false
       - name: New app, twice
         run: |
           cimiento=$PWD/cimiento/build/install/cimiento/bin/cimiento

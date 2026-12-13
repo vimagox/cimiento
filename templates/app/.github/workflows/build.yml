@@ -1,0 +1,62 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew build
+      - name: Test reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports
+          path: '**/build/reports/tests'
+
+  # The installers, each on its own system, unsigned (docs/signing.md).
+  installers:
+    name: Installers on ${{ matrix.os }}
+    needs: test
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # windows-2022 has WiX 3, which jpackage on Java 21 needs for an .msi
+        os: [ubuntu-latest, macos-latest, windows-2022]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: rpmbuild, for the .rpm
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q rpm
+      - run: ./gradlew :app:package
+      - uses: actions/upload-artifact@v5
+        with:
+          name: installers-${{ runner.os }}
+          path: |
+            app/build/installer/*/*.deb
+            app/build/installer/*/*.rpm
+            app/build/installer/*/*.dmg
+            app/build/installer/*/*.msi
+          if-no-files-found: error

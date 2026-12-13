@@ -20,7 +20,8 @@ stands on.
 - **Cimiento** is the foundation: an app that wires them together, ready to build on.
 - **Huella** is the replay button: what a person did in the app, step by step.
 
-Nothing is built yet. [`PLAN.md`](PLAN.md) says what comes when.
+The template app (`templates/app/`) builds, with its settings, splash screen, words and installers; the libraries come
+in when they are on Maven Central. [`PLAN.md`](PLAN.md) says what comes when.
 
 ## License
 

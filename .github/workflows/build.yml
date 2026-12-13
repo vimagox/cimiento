@@ -1,0 +1,103 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # The command line: Java 8 bytecode, tested on each Java it runs on.
+  cimiento:
+    name: Cimiento on Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [8, 17, 21, 25]
+    steps:
+      - uses: actions/checkout@v5
+      # The JDK the build compiles and tests with (a Gradle toolchain, found by its JAVA_HOME_<n>_X64)...
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      # ...and the one Gradle itself runs on (Gradle 9 runs on 17 to 25), set up last so it is JAVA_HOME.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Build and test
+        run: ./gradlew build -Pcimiento.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
+      - name: Test reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports-cimiento-java-${{ matrix.java }}
+          path: '**/build/reports/tests'
+
+  # The template, built and tested as a new app is, on each Java it supports.
+  template:
+    name: Template on Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21, 25]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Build and test
+        run: templates/try.sh build -Pjdk=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
+      - name: Test reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports-template-java-${{ matrix.java }}
+          path: build/try-template/app/**/build/reports/tests
+
+  # The template's installers, each on its own system: .deb and .rpm, .dmg, .msi. Unsigned.
+  installers:
+    name: Installers on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # windows-2022 has WiX 3, which jpackage on Java 21 needs for an .msi
+        os: [ubuntu-latest, macos-latest, windows-2022]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: rpmbuild, for the .rpm
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q rpm
+      - name: Installers
+        run: templates/try.sh :app:package -Porg.gradle.java.installations.auto-download=false
+      - name: Keep the installers
+        uses: actions/upload-artifact@v5
+        with:
+          name: installers-${{ runner.os }}
+          path: |
+            build/try-template/app/app/build/installer/*/*.deb
+            build/try-template/app/app/build/installer/*/*.rpm
+            build/try-template/app/app/build/installer/*/*.dmg
+            build/try-template/app/app/build/installer/*/*.msi
+          if-no-files-found: error

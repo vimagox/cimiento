@@ -1,0 +1,28 @@
+/* The app's look: neutral, on JavaFX's own Modena. */
+.main-empty {
+    -fx-text-fill: -fx-mid-text-color;
+    -fx-font-size: 1.25em;
+}
+
+.splash {
+    -fx-background-color: -fx-background;
+}
+
+.splash-name {
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+}
+
+.splash-version,
+.settings-note {
+    -fx-text-fill: -fx-mid-text-color;
+}
+
+.settings {
+    -fx-hgap: 12;
+    -fx-vgap: 12;
+}
+
+.settings-note {
+    -fx-max-width: 280;
+}

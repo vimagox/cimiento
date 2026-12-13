@@ -25,6 +25,11 @@ Mono; the logo is the stepped courses). The files are in `brand/`.
 - **Releasing is a person's.** Cimiento builds installers; it never creates, reads or moves a signing key, a
   certificate or a store account. Signing and notarizing are documented, not automated.
 - **Generic only**: names and words are UI words, never one application's.
+- **A new app is Java 17+** with OpenJFX: `jpackage` needs 14 or later. The command line and any library code stay
+  Java 8.
+- **Installers by default**: the system's own when a person runs `package`; CI builds the three.
+- **The libraries come in when they are on Maven Central**, never as sources beside the template. Until then the
+  template holds what does not need them: window and settings, the splash screen, the app's own words, installers.
 
 ## What a new app holds
 
@@ -45,8 +50,7 @@ What it does on day one:
 - **Themes.** Light, dark and high contrast, switched at runtime and remembered. A theme is a stylesheet of looked-up
   colours (Ladrillo's `-ladrillo-*` variables), so the app's components, Ladrillo's and the workbench follow it. Adding
   one is a file and a line.
-- **Splash screen.** Shown while the app starts, with the app's icon, name and progress; off with one setting. The
-  same code on JavaFX 8 and 17+.
+- **Splash screen.** Shown while the app starts, with the app's icon, name and progress; off with one setting.
 - **Translations.** The app's words in resource bundles, English and Spanish to begin with; Ladrillo's `Words` take the
   app's words first. A missing key is found by a test, not by a person.
 - **Huella on by default.** The app records what a person does, locally and never sent anywhere; a bug report can
@@ -73,16 +77,19 @@ cimiento mcp                      the commands above as an MCP server
 
 ## Phases
 
-Each phase ends with the template built and tested in CI on Java 8 (where it applies) and on 17, 21 and 25, and a note
-in `design/`.
+Each phase ends with the template built and tested in CI on 17, 21 and 25 (the command line also on 8), and a note in
+`design/`.
+
+The order follows what is ready: until Abanico, Ladrillo and Huella are on Maven Central, the phases that do not need
+them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1, the rest of 3, and 4.
 
 ### 0. Set up
 
 - This repository: README, brand, PLAN, AGENTS. Done.
-- Gradle build as Abanico's and Huella's; CI. A `cimiento` module for the command line.
-- `templates/app/` as the first, hand-written app: one window, one component, its workbench, its tests.
-- `templates/try.sh`: builds the template against the libraries as they are now (included builds from `../abanico`,
-  `../ladrillo` and `../huella` until they are on Maven Central, then the released versions).
+- Gradle build as Abanico's and Huella's; CI. A `cimiento` module for the command line. Done.
+- `templates/app/` as the first, hand-written app: one window, settings, its tests. Done. One component in
+  `components/` and its workbench when Ladrillo and Abanico are on Maven Central.
+- `templates/try.sh`: builds the template as a new app gets it. Done. With the libraries, their released versions.
 
 ### 1. Themes
 
@@ -92,12 +99,13 @@ in `design/`.
 
 ### 2. Splash screen
 
-- A splash window while the app starts, with progress the app reports; one setting to turn it off.
-- Tests: the main window opens after it, and without it.
+- A splash window while the app starts, with progress the app reports; one setting to turn it off. Done.
+- Tests: its progress, and its end when the main window comes. Done.
 
 ### 3. Translations
 
-- Resource bundles, English and Spanish; Ladrillo's `Words` read the app's first; the language in settings.
+- Resource bundles, English and Spanish; the language in settings. Done.
+- Ladrillo's `Words` read the app's first (with Ladrillo).
 - `cimiento add language`.
 - Tests: no missing key in any language; a window laid out in the longest language does not cut a label.
 
@@ -108,9 +116,10 @@ in `design/`.
 
 ### 5. Installers
 
-- `package` task and `cimiento package`: `jpackage` with a `jlink` runtime, the app icon from the app's brand files.
-- CI builds the installer on Windows, macOS and Linux and keeps it as an artifact.
-- `docs/signing.md`: how a person signs and notarizes; nothing of it automated.
+- `package` task: `jpackage` with a `jlink` runtime, the app icon from `brand/icon.png`. Done. `cimiento package`
+  in phase 6.
+- CI builds the installer on Windows, macOS and Linux and keeps it as an artifact. Done.
+- `docs/signing.md` in the template: how a person signs and notarizes; nothing of it automated. Done.
 
 ### 6. The command line
 
@@ -139,12 +148,9 @@ in `design/`.
 
 ## Open
 
-- **Java 8 or not.** The libraries run on Java 8, but `jpackage` needs Java 14 or later. Proposal: a new app targets
-  Java 17+ with OpenJFX by default; Java 8 stays possible without installers.
 - **How the command line is installed**: a jar from Maven Central run with a small script, a Gradle plugin (as Abanico's
   tasks), or both.
 - **Where Huella's recordings go** in a new app: a folder beside the settings, kept for a number of days, or only when a
   person starts one.
-- **Which installers by default**: all of them, or only the system's own and the rest in CI.
 - **One brand or the app's own**: the template ships with a neutral look and a placeholder icon the app replaces, never
   with Cimiento's brand.

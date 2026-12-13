@@ -1,0 +1,41 @@
+# My App
+
+A JavaFX app, started from [Cimiento](https://github.com/vimagox/cimiento).
+
+## Build and run
+
+```sh
+./gradlew build            # compile and test (headless), on Java 21 (gradle.properties: jdk=21)
+./gradlew :app:run         # the app
+./gradlew :app:package     # its installer for this system, in app/build/installer
+```
+
+Gradle runs on Java 17 or later (`JAVA_HOME`). The app's own Java is a Gradle toolchain: `-Pjdk=25` for another, which
+is downloaded when none installed matches.
+
+## What it holds
+
+```
+app/                  the app: main window, settings, splash screen, words, installers
+brand/icon.png        the app's icon: every window, installer and system icon is made from it
+buildSrc/             app-java (Java and JavaFX, the same on every module) and app-installer (jlink and jpackage)
+docs/signing.md       how a person signs and notarizes the installers (nothing of it is automated)
+gradle.properties     the app's name, id, vendor, version and Java
+```
+
+- **Settings** are in one file, `settings.properties`, in the system's place for an app's settings (on macOS
+  `~/Library/Application Support/My App`), or in the folder the `app.home` system property names. They hold the main
+  window's place and size, the language and the splash screen.
+- **Words** are in `app/src/main/resources/com/example/app/messages*.properties`: English first, then Spanish. A test
+  fails when a language is missing a key. A new language is a file, and a line in `Messages.LANGUAGES`.
+- **The splash screen** shows while the app starts (`App.init`, the place for slow work at start), with the progress the
+  app reports. Settings turn it off.
+- **The installers** carry a Java runtime trimmed to the app's modules (`app.modules` in `gradle.properties`): `.dmg` on
+  macOS, `.msi` on Windows (with [WiX 3](https://wixtoolset.org)), `.deb` and `.rpm` on Linux (`rpmbuild` for the
+  `.rpm`). CI builds the three and keeps them.
+
+## Make it yours
+
+1. `gradle.properties`: the app's name, id (reversed domain), vendor and description.
+2. `brand/icon.png`: a square PNG, 1024 pixels.
+3. The package `com.example.app`, in `app/src/` and in `app/build.gradle.kts`.

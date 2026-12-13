@@ -36,6 +36,7 @@ gradle.properties     the app's name, id, vendor, version and Java
 
 ## Make it yours
 
-1. `gradle.properties`: the app's name, id (reversed domain), vendor and description.
+1. `gradle.properties`: the app's vendor and description. `cimiento new app` set its name and id, and named the
+   package after the id.
 2. `brand/icon.png`: a square PNG, 1024 pixels.
-3. The package `com.example.app`, in `app/src/` and in `app/build.gradle.kts`.
+3. `cimiento doctor` says what is left.

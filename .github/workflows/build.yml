@@ -79,6 +79,33 @@ jobs:
           name: test-reports-template-java-${{ matrix.java }}
           path: build/try-template/app/**/build/reports/tests
 
+  # An app made by the command line, as a person makes one: made, made again (nothing changes), checked and built.
+  new-app:
+    name: New app from the command line
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: The command line
+        run: ./gradlew :cimiento:installDist -Porg.gradle.java.installations.auto-download=false
+      - name: New app, twice
+        run: |
+          cimiento=$PWD/cimiento/build/install/cimiento/bin/cimiento
+          mkdir -p build/new-app && cd build/new-app
+          $cimiento new app "Field Notes" --id com.acme.notes --vendor Acme
+          $cimiento new app "Field Notes" --id com.acme.notes --vendor Acme --json | tee second.json
+          if grep -q '"create"' second.json; then echo "The second run changed files"; exit 1; fi
+      - name: Doctor
+        working-directory: build/new-app/field-notes
+        run: ../../../cimiento/build/install/cimiento/bin/cimiento doctor
+      - name: Build and test the app
+        working-directory: build/new-app/field-notes
+        run: ./gradlew build -Porg.gradle.java.installations.auto-download=false
+
   # The template's installers, each on its own system: .deb and .rpm, .dmg, .msi. Unsigned.
   installers:
     name: Installers on ${{ matrix.os }}

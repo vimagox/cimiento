@@ -1,21 +1,35 @@
 package co.vimagox.cimiento;
 
+import java.io.IOException;
 import java.io.PrintStream;
+import java.util.Arrays;
+import java.util.List;
 
 /** The command line: {@code cimiento <command>}. Its commands come phase by phase (PLAN.md). */
 public final class Cimiento {
 
     /** Success. */
     public static final int OK = 0;
+    /** The command ran and found a problem: a conflict, a missing translation. */
+    public static final int PROBLEMS = 1;
     /** The command line was wrong: an unknown command or option. */
     public static final int USAGE = 2;
+    /** Something failed that is not the command line's fault: a file that could not be read or written. */
+    public static final int FAILED = 3;
 
     private static final String HELP = String.join("\n",
             "Usage: cimiento <command>",
             "",
             "Commands:",
-            "  help        this text",
-            "  version     Cimiento's version",
+            "  new app <name>   a new app's repository, from the template",
+            "                   --dir <folder>  --id <reversed.domain.name>  --vendor <name>  --dry-run  --json",
+            "  doctor           what is missing or out of date: Java, tools, the app's names, icon and translations",
+            "                   --dir <folder>  --json",
+            "  guide            the guide for people and agents (--json)",
+            "  help             this text",
+            "  version          Cimiento's version",
+            "",
+            "Exit codes: 0 done, 1 a problem found, 2 a wrong command line, 3 a failure.",
             "");
 
     private Cimiento() {
@@ -27,20 +41,38 @@ public final class Cimiento {
 
     /** Runs one command; returns the exit code. */
     public static int run(String[] args, PrintStream out, PrintStream err) {
-        String command = args.length == 0 ? "help" : args[0];
-        switch (command) {
-            case "help":
-            case "-h":
-            case "--help":
-                out.print(HELP);
-                return OK;
-            case "version":
-            case "--version":
-                out.println("cimiento " + version());
-                return OK;
-            default:
-                err.println("cimiento: unknown command '" + command + "'. See 'cimiento help'.");
-                return USAGE;
+        List<String> all = Arrays.asList(args);
+        String command = all.isEmpty() ? "help" : all.get(0);
+        List<String> rest = all.isEmpty() ? all : all.subList(1, all.size());
+        try {
+            switch (command) {
+                case "help":
+                case "-h":
+                case "--help":
+                    out.print(HELP);
+                    return OK;
+                case "version":
+                case "--version":
+                    out.println("cimiento " + version());
+                    return OK;
+                case "guide":
+                    return Guide.run(rest, out);
+                case "doctor":
+                    return Doctor.run(rest, out);
+                case "new":
+                    if (rest.isEmpty() || !rest.get(0).equals("app")) {
+                        throw new Args.UsageException("new makes an app: cimiento new app <name>");
+                    }
+                    return NewApp.run(rest.subList(1, rest.size()), out, err);
+                default:
+                    throw new Args.UsageException("unknown command '" + command + "'");
+            }
+        } catch (Args.UsageException e) {
+            err.println("cimiento: " + e.getMessage() + ". See 'cimiento help'.");
+            return USAGE;
+        } catch (IOException e) {
+            err.println("cimiento: " + e.getMessage());
+            return FAILED;
         }
     }
 

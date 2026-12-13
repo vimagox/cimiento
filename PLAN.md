@@ -123,8 +123,10 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 
 ### 6. The command line
 
-- `new app`, `new library`, `add component`, `add theme`, `add language`, `package`, `doctor`, `guide`.
-- Each command tested on a copy of the template: run twice, the second changes nothing.
+- `new app`, `doctor`, `guide`. Done: the template is inside the jar, so `new app` copies it as it is.
+- `new library`, `add component` (with Abanico), `add theme` (with Ladrillo), `add language`, `package`.
+- Each command tested on a copy of the template: run twice, the second changes nothing. Done for `new app`; CI makes an
+  app with the command line and builds it.
 
 ### 7. For agents
 

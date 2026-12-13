@@ -5,5 +5,6 @@ plugins {
 
 rootProject.name = "cimiento"
 
-// The command line. The template in templates/app/ is a build of its own (templates/try.sh).
+// The command line. The template in templates/app/ is a build of its own (templates/try.sh), and also inside the
+// command line's jar, for `cimiento new app`.
 include("cimiento")

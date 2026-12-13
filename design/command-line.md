@@ -25,5 +25,12 @@
   first on doctor's problems in the app's names, version and icon. Gradle's output goes to stdout, or to stderr with
   `--json`. The installers are listed from `app/build/installer/<type>/`.
 - **`guide`** is `guide.md` from the jar: the same text for people and, with `--json`, for agents.
+- **`mcp`** is the commands as the tools of an MCP server: a JSON-RPC message a line on stdin and stdout, as
+  Abanico's. Each tool (`guide`, `new_app`, `add_language`, `doctor`, `package`) runs the command of the same name with
+  `--json` in the same process, its stdout and stderr caught, so stdout carries nothing but the protocol. A tool's
+  arguments are the command's options (`dry_run` for `--dry-run`); one it does not take is refused. A command that
+  fails is the tool's error with the end of what it said (Gradle's last lines for `package`); a `doctor` that finds
+  problems is not. The guide is also the resource `cimiento://guide`. A new app's `.mcp.json` names the server as
+  `cimiento mcp`, so it needs `cimiento` on the PATH. There is no tool to sign, and none to publish.
 - **Exit codes**: 0 done, 1 a problem found, 2 a wrong command line, 3 a failure. `--json` on every command writes one
   object with `command` and `ok`.

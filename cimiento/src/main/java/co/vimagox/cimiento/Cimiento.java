@@ -31,6 +31,7 @@ public final class Cimiento {
             "  doctor           what is missing or out of date: Java, tools, the app's names, icon and translations",
             "                   --dir <folder>  --json",
             "  guide            the guide for people and agents (--json)",
+            "  mcp              the commands as an MCP server on stdin and stdout, for agents",
             "  help             this text",
             "  version          Cimiento's version",
             "",
@@ -69,6 +70,8 @@ public final class Cimiento {
                         throw new Args.UsageException("add takes a language: cimiento add language <tag>");
                     }
                     return AddLanguage.run(rest.subList(1, rest.size()), out);
+                case "mcp":
+                    return Mcp.run(rest, System.in, out, err);
                 case "package":
                     return Package.run(rest, out, err);
                 case "new":

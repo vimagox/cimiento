@@ -71,9 +71,10 @@ final class NewApp {
         this.dir = dir != null ? dir : Paths.get(slug);
     }
 
-    /** The name in lower case, words joined by dashes: "Field Notes" is field-notes. */
+    /** The name in lower case, words joined by dashes, accents taken off: "Café Notes" is cafe-notes. */
     static String slug(String name) {
-        return name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-+|-+$", "");
+        String plain = java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}+", "");
+        return plain.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-+|-+$", "");
     }
 
     private static void checkId(String id) throws Args.UsageException {

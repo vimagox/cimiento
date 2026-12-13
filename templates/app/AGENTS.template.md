@@ -21,6 +21,12 @@ docs/         signing.md.
 ./gradlew :app:package          # the installer for this system
 ```
 
+## Cimiento
+
+The app was made with Cimiento. `cimiento guide` says how to work on it; `cimiento doctor` checks it, and
+`cimiento add language <tag>` adds a language. The same commands are the tools of Cimiento's MCP server
+(`.mcp.json`), with the guide as a resource.
+
 ## Rules
 
 - **Words go in the bundles**, never in code: a key in `messages.properties` and the same key in every other language

@@ -51,6 +51,16 @@ The app's installers for this system, by its own build (`./gradlew :app:package`
 them fail, as a version that starts with 0. With `--json`, Gradle's output goes to stderr and stdout is the list of
 installers. Run again, Gradle finds them up to date. They are not signed: `docs/signing.md` in the app says how.
 
+## For agents
+
+```sh
+cimiento mcp
+```
+
+The same commands as the tools of an MCP server on stdin and stdout: `guide`, `new_app`, `add_language`, `doctor` and
+`package`, each with the command's options (`dry_run` for `--dry-run`). The guide is also the resource
+`cimiento://guide`. A new app's `.mcp.json` starts it for agents that read that file.
+
 ## What an app holds
 
 ```
@@ -60,6 +70,7 @@ buildSrc/             Java and JavaFX for every module; jlink and jpackage for t
 docs/signing.md       how a person signs and notarizes the installers
 gradle.properties     the app's name, id, vendor, version, modules and Java (17 or later)
 AGENTS.md, CLAUDE.md  the rules for agents working on the app
+.mcp.json             Cimiento's MCP server, for agents
 ```
 
 ## Work on it

@@ -110,6 +110,19 @@ jobs:
       - name: Doctor
         working-directory: build/new-app/field-notes
         run: $GITHUB_WORKSPACE/cimiento/build/install/cimiento/bin/cimiento doctor
+      - name: Doctor, as an agent calls it
+        working-directory: build/new-app/field-notes
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"doctor","arguments":{}}}' \
+            | $GITHUB_WORKSPACE/cimiento/build/install/cimiento/bin/cimiento mcp > replies.jsonl
+          cat replies.jsonl
+          test "$(wc -l < replies.jsonl)" -eq 2
+          grep -q '"id":2,"result":{"content":\[{"type":"text","text":"{\\"command\\":\\"doctor\\"' replies.jsonl
+          grep -q '"isError":false' replies.jsonl
+          rm replies.jsonl
       - name: Build and test the app
         working-directory: build/new-app/field-notes
         run: ./gradlew build -Porg.gradle.java.installations.auto-download=false

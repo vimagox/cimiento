@@ -131,8 +131,8 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 
 ### 7. For agents
 
-- `cimiento mcp`: the commands as tools, nothing but protocol on stdout (as Abanico's).
-- The guide as a resource, the same for people and agents; `AGENTS.md` in a new app points at it.
+- `cimiento mcp`: the commands as tools, nothing but protocol on stdout (as Abanico's). Done.
+- The guide as a resource, the same for people and agents; `AGENTS.md` in a new app points at it. Done.
 - An end-to-end test: an empty folder to an app with a component, a theme and a language, by commands only.
 
 ## Waiting on

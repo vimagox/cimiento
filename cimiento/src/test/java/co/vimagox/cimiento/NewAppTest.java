@@ -143,4 +143,9 @@ public class NewAppTest {
         assertEquals(Cimiento.USAGE, run("new", "library", "x"));
         assertFalse(Files.exists(dir()));
     }
+
+    @Test
+    public void accentsLeaveTheFolderNameButNotTheLetter() {
+        assertEquals("cafe-senor-notes", NewApp.slug("Café Señor  Notes!"));
+    }
 }

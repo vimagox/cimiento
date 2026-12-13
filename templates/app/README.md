@@ -27,7 +27,7 @@ gradle.properties     the app's name, id, vendor, version and Java
   `~/Library/Application Support/My App`), or in the folder the `app.home` system property names. They hold the main
   window's place and size, the language and the splash screen.
 - **Words** are in `app/src/main/resources/com/example/app/messages*.properties`: English first, then Spanish. A test
-  fails when a language is missing a key. A new language is a file, and a line in `Messages.LANGUAGES`.
+  fails when a language is missing a key. A new language is `cimiento add language <tag>`: a file, and a line in `Messages.LANGUAGES`.
 - **The splash screen** shows while the app starts (`App.init`, the place for slow work at start), with the progress the
   app reports. Settings turn it off.
 - **The installers** carry a Java runtime trimmed to the app's modules (`app.modules` in `gradle.properties`): `.dmg` on

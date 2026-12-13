@@ -23,6 +23,11 @@ public final class Cimiento {
             "Commands:",
             "  new app <name>   a new app's repository, from the template",
             "                   --dir <folder>  --id <reversed.domain.name>  --vendor <name>  --dry-run  --json",
+            "  add language <tag>",
+            "                   the app's words in a language (fr, pt-BR), each key marked to translate",
+            "                   --dir <folder>  --dry-run  --json",
+            "  package          the app's installers for this system (./gradlew :app:package), not signed",
+            "                   --dir <folder>  --type <dmg|pkg|msi|exe|deb|rpm,...>  --dry-run  --json",
             "  doctor           what is missing or out of date: Java, tools, the app's names, icon and translations",
             "                   --dir <folder>  --json",
             "  guide            the guide for people and agents (--json)",
@@ -59,6 +64,13 @@ public final class Cimiento {
                     return Guide.run(rest, out);
                 case "doctor":
                     return Doctor.run(rest, out);
+                case "add":
+                    if (rest.isEmpty() || !rest.get(0).equals("language")) {
+                        throw new Args.UsageException("add takes a language: cimiento add language <tag>");
+                    }
+                    return AddLanguage.run(rest.subList(1, rest.size()), out);
+                case "package":
+                    return Package.run(rest, out, err);
                 case "new":
                     if (rest.isEmpty() || !rest.get(0).equals("app")) {
                         throw new Args.UsageException("new makes an app: cimiento new app <name>");

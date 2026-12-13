@@ -157,7 +157,10 @@ final class Doctor {
         }
         Properties english = properties(base);
         Set<String> tags = new TreeSet<String>();
-        try (DirectoryStream<Path> files = Files.newDirectoryStream(base.getParent(), "messages_*.properties")) {
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(base.getParent(), "messages_*.properties")) {
+            List<Path> files = new ArrayList<Path>();
+            for (Path file : stream) files.add(file);
+            Collections.sort(files);
             for (Path file : files) {
                 String tag = file.getFileName().toString().replaceAll("^messages_|\\.properties$", "").replace('_', '-');
                 tags.add(tag);
@@ -167,8 +170,14 @@ final class Doctor {
                     String text = words.getProperty(key);
                     if (text == null || text.trim().isEmpty()) missing.add(key);
                 }
-                if (missing.isEmpty()) add("translations", OK, tag + ": every key (" + english.size() + ")");
-                else add("translations", PROBLEM, tag + ": " + missing.size() + " keys to translate: " + String.join(", ", missing));
+                if (!missing.isEmpty()) {
+                    add("translations", PROBLEM, tag + ": " + missing.size() + " keys missing: " + String.join(", ", missing));
+                } else if (untranslated(file) > 0) {
+                    add("translations", WARNING, tag + ": " + untranslated(file) + " keys still marked \""
+                            + AddLanguage.TO_TRANSLATE + "\"");
+                } else {
+                    add("translations", OK, tag + ": every key (" + english.size() + ")");
+                }
             }
         } catch (IOException e) {
             add("translations", PROBLEM, "the translations could not be read: " + e.getMessage());
@@ -184,22 +193,45 @@ final class Doctor {
         }
     }
 
-    /** The tags in Messages.LANGUAGES, beside the bundles in the source tree; null when it is not found. */
-    private static Set<String> listedLanguages(Path resources, Path dir) {
+    /** Messages.java, in the source package that holds the bundles; null when there is none. */
+    static Path messagesJava(Path dir, Path resources) {
         Path relative = dir.resolve("app/src/main/resources").relativize(resources);
         Path messages = dir.resolve("app/src/main/java").resolve(relative).resolve("Messages.java");
-        if (!Files.isRegularFile(messages)) return null;
+        return Files.isRegularFile(messages) ? messages : null;
+    }
+
+    /** How many keys in a language's file still carry the "to translate" comment. */
+    private static int untranslated(Path file) {
+        int n = 0;
+        try {
+            for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+                if (line.trim().equals(AddLanguage.TO_TRANSLATE)) n++;
+            }
+        } catch (IOException e) {
+            return 0;
+        }
+        return n;
+    }
+
+    /** The tags in Messages.LANGUAGES, beside the bundles in the source tree; null when it is not found. */
+    private static Set<String> listedLanguages(Path resources, Path dir) {
+        Path messages = messagesJava(dir, resources);
+        if (messages == null) return null;
         try {
             String source = new String(Files.readAllBytes(messages), StandardCharsets.UTF_8);
-            Matcher m = Pattern.compile("LANGUAGES\\s*=\\s*List\\.of\\(([^)]*)\\)").matcher(source);
-            if (!m.find()) return null;
-            Set<String> tags = new TreeSet<String>();
-            Matcher tag = Pattern.compile("\"([^\"]+)\"").matcher(m.group(1));
-            while (tag.find()) tags.add(tag.group(1));
-            return tags;
+            Matcher m = AddLanguage.LANGUAGES.matcher(source);
+            return m.find() ? new TreeSet<String>(quoted(m.group(2))) : null;
         } catch (IOException e) {
             return null;
         }
+    }
+
+    /** The strings in quotes in a piece of Java: "en", "es". */
+    static List<String> quoted(String java) {
+        List<String> found = new ArrayList<String>();
+        Matcher tag = Pattern.compile("\"([^\"]+)\"").matcher(java);
+        while (tag.find()) found.add(tag.group(1));
+        return found;
     }
 
     private List<Check> checksOf(String area) {
@@ -209,7 +241,7 @@ final class Doctor {
     }
 
     /** The first file named {@code name} under {@code dir}, or null. */
-    private static Path find(Path dir, final String name) {
+    static Path find(Path dir, final String name) {
         if (!Files.isDirectory(dir)) return null;
         try (Stream<Path> files = Files.walk(dir)) {
             List<Path> found = new ArrayList<Path>();

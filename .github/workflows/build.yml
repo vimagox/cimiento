@@ -100,12 +100,24 @@ jobs:
           $cimiento new app "Field Notes" --id com.acme.notes --vendor Acme
           $cimiento new app "Field Notes" --id com.acme.notes --vendor Acme --json | tee second.json
           if grep -q '"create"' second.json; then echo "The second run changed files"; exit 1; fi
+      - name: A language, twice
+        working-directory: build/new-app/field-notes
+        run: |
+          cimiento=$GITHUB_WORKSPACE/cimiento/build/install/cimiento/bin/cimiento
+          $cimiento add language fr
+          $cimiento add language fr --json | tee second.json
+          if grep -q '"action"' second.json; then echo "The second run changed files"; exit 1; fi
       - name: Doctor
         working-directory: build/new-app/field-notes
-        run: ../../../cimiento/build/install/cimiento/bin/cimiento doctor
+        run: $GITHUB_WORKSPACE/cimiento/build/install/cimiento/bin/cimiento doctor
       - name: Build and test the app
         working-directory: build/new-app/field-notes
         run: ./gradlew build -Porg.gradle.java.installations.auto-download=false
+      - name: rpmbuild, for the .rpm
+        run: sudo apt-get update -q && sudo apt-get install -y -q rpm
+      - name: Its installers
+        working-directory: build/new-app/field-notes
+        run: $GITHUB_WORKSPACE/cimiento/build/install/cimiento/bin/cimiento package
 
   # The template's installers, each on its own system: .deb and .rpm, .dmg, .msi. Unsigned.
   installers:

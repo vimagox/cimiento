@@ -106,7 +106,7 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 
 - Resource bundles, English and Spanish; the language in settings. Done.
 - Ladrillo's `Words` read the app's first (with Ladrillo).
-- `cimiento add language`.
+- `cimiento add language`. Done.
 - Tests: no missing key in any language; a window laid out in the longest language does not cut a label.
 
 ### 4. Huella by default
@@ -117,16 +117,17 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 ### 5. Installers
 
 - `package` task: `jpackage` with a `jlink` runtime, the app icon from `brand/icon.png`. Done. `cimiento package`
-  in phase 6.
+  runs it. Done.
 - CI builds the installer on Windows, macOS and Linux and keeps it as an artifact. Done.
 - `docs/signing.md` in the template: how a person signs and notarizes; nothing of it automated. Done.
 
 ### 6. The command line
 
 - `new app`, `doctor`, `guide`. Done: the template is inside the jar, so `new app` copies it as it is.
-- `new library`, `add component` (with Abanico), `add theme` (with Ladrillo), `add language`, `package`.
-- Each command tested on a copy of the template: run twice, the second changes nothing. Done for `new app`; CI makes an
-  app with the command line and builds it.
+- `add language` and `package`. Done.
+- `new library`, `add component` (with Abanico), `add theme` (with Ladrillo).
+- Each command tested on a copy of the template: run twice, the second changes nothing. Done for `new app` and
+  `add language`; CI makes an app with the command line, adds a language, builds it and makes its installers.
 
 ### 7. For agents
 

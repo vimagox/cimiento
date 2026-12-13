@@ -24,7 +24,8 @@ docs/         signing.md.
 ## Rules
 
 - **Words go in the bundles**, never in code: a key in `messages.properties` and the same key in every other language
-  (`MessagesTest` fails otherwise). Code reads them with `Messages.get(key, args...)`.
+  (`MessagesTest` fails otherwise). Code reads them with `Messages.get(key, args...)`. A new language comes from
+  `cimiento add language <tag>`; a key marked `# to translate` still has the English words.
 - **Settings go through `Settings`**, one key per setting, named in the class that owns it. Read them once at start;
   save on change and when the app stops.
 - **Slow work at start goes in `App.init`**, off the JavaFX thread, reporting its progress with

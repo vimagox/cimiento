@@ -16,6 +16,14 @@
 - **`doctor`** only reads. JAVA_HOME (Gradle needs 17+, the installers need `jpackage`), the tools for this system's
   installers (WiX 3, `dpkg-deb` and `fakeroot`, `rpmbuild`), and in an app: its names, version, Java, icon, and every
   translation key by key, against `Messages.LANGUAGES`. A problem is exit code 1; a warning is not.
+- **`add language <tag>`** writes `messages_<tag>.properties` with every English key under a `# to translate` comment,
+  in English's order, and adds the tag to `Messages.LANGUAGES` (the one line of Java it edits, found by its pattern).
+  English words, not empty ones: the app still builds and runs, and `doctor` warns with the count. Run on a language
+  that is there, it appends the keys English has gained. Tags are `ll` or `ll-RR`: the bundle suffix is then plain
+  (`pt_BR`), and the installers' runtime keeps the language's formats from the file names.
+- **`package`** runs the app's own `gradlew :app:package`, so the build stays the one place that knows how; it stops
+  first on doctor's problems in the app's names, version and icon. Gradle's output goes to stdout, or to stderr with
+  `--json`. The installers are listed from `app/build/installer/<type>/`.
 - **`guide`** is `guide.md` from the jar: the same text for people and, with `--json`, for agents.
 - **Exit codes**: 0 done, 1 a problem found, 2 a wrong command line, 3 a failure. `--json` on every command writes one
   object with `command` and `ok`.

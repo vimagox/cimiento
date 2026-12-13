@@ -29,6 +29,28 @@ In an app's folder (or with `--dir`): the Java Gradle runs on, the tools the ins
 name, id, vendor and version, its icon, and its translations, key by key. A problem ends with exit code 1; a warning
 does not. It only reads.
 
+## Add a language
+
+```sh
+cimiento add language fr
+```
+
+The app's words in French: `messages_fr.properties` beside the English ones, every key with its English words under a
+`# to translate` comment, and `fr` in `Messages.LANGUAGES`, so the settings page offers it and the tests check it.
+Translate each key and take its comment away; `cimiento doctor` counts what is left. A tag is a language, or a language
+and a region: `fr`, `pt-BR`. Run again, it adds only the keys English has gained since.
+
+## Make the installers
+
+```sh
+cimiento package
+```
+
+The app's installers for this system, by its own build (`./gradlew :app:package`): `.dmg` on macOS, `.msi` on Windows,
+`.deb` and `.rpm` on Linux; `--type` for another this system makes. It stops first when `doctor` finds what would make
+them fail, as a version that starts with 0. With `--json`, Gradle's output goes to stderr and stdout is the list of
+installers. Run again, Gradle finds them up to date. They are not signed: `docs/signing.md` in the app says how.
+
 ## What an app holds
 
 ```
@@ -43,12 +65,12 @@ AGENTS.md, CLAUDE.md  the rules for agents working on the app
 ## Work on it
 
 - **Words** go in `messages.properties` and in every language beside it, never in code: `Messages.get(key, args...)`.
-  A test fails when a language is missing a key.
+  A test fails when a language is missing a key; `cimiento add language <tag>` adds a language.
 - **Settings** go through `Settings`: one file, `settings.properties`, in the system's place for an app's settings.
   The main window's place and size are remembered there.
 - **Slow work at start** goes in `App.init`, which reports its progress to the splash screen.
 - **Looks** go in `app.css`, with JavaFX's looked-up colours.
-- **Installers**: `./gradlew :app:package` makes the one for this system (`.dmg`, `.msi`, `.deb` and `.rpm`), with a
+- **Installers**: `cimiento package` (or `./gradlew :app:package`) makes the one for this system (`.dmg`, `.msi`, `.deb` and `.rpm`), with a
   Java runtime trimmed to the app's modules. They are not signed: `docs/signing.md` says how a person does it.
 
 ## Rules Cimiento keeps

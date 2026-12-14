@@ -1,0 +1,17 @@
+/* EmptyState: centred, quiet, in the theme's colours. */
+.empty-state {
+    -fx-alignment: center;
+    -fx-spacing: 6;
+    -fx-padding: 24;
+}
+
+.empty-state-title {
+    -fx-text-fill: -fx-mid-text-color;
+    -fx-font-size: 1.25em;
+}
+
+.empty-state-detail {
+    -fx-text-fill: -fx-mid-text-color;
+    -fx-text-alignment: center;
+    -fx-max-width: 32em;
+}

@@ -9,6 +9,7 @@ application {
 }
 
 dependencies {
+    implementation(project(":components"))
     // Ladrillo: generic components on Modena's colours, and Words, which reads the app's words first
     implementation(libs.ladrillo)
     // Huella: records what the person does, on this machine only; the recording bar and the control behind settings

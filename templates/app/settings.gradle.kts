@@ -5,4 +5,4 @@ plugins {
 
 rootProject.name = "my-app"
 
-include("app")
+include("components", "app")

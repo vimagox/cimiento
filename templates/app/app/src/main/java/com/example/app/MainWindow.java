@@ -1,9 +1,10 @@
 package com.example.app;
 
+import com.example.app.components.EmptyState;
+
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
@@ -39,9 +40,8 @@ public final class MainWindow {
     }
 
     public void show(Stage stage) {
-        Label empty = new Label(words.get("main.empty"));
-        empty.setId("main-empty");
-        empty.getStyleClass().add("main-empty");
+        EmptyState empty = new EmptyState(words.get("main.empty"), words.get("main.empty.detail"));
+        empty.titleLabel().setId("main-empty");
         BorderPane root = new BorderPane(empty);
         root.setTop(menu(stage));
         root.getStyleClass().add("main");

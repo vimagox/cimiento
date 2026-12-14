@@ -1,9 +1,4 @@
 /* The app's look: neutral, on JavaFX's own Modena. */
-.main-empty {
-    -fx-text-fill: -fx-mid-text-color;
-    -fx-font-size: 1.25em;
-}
-
 .splash {
     -fx-background-color: -fx-background;
 }

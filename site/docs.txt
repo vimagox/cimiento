@@ -8,6 +8,7 @@ design/installers.md
 design/command-line.md
 design/documents.md
 design/agents.md
+design/distribution.md
 Decisions
 design/decisions.md
 PLAN.md

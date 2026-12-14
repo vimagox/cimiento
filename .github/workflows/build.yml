@@ -34,16 +34,13 @@ jobs:
         run: ./gradlew build -Pcimiento.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
       - name: The site (vimagox.co/cimiento)
         if: matrix.java == 21
-        run: |
-          mkdir -p build/site
-          cp -R site/. build/site/
-          cp brand/favicon.svg brand/cimiento-logo.svg brand/cimiento-logo-reversed.svg build/site/
+        run: ./gradlew :cimiento-site:site -Pcimiento.java=21 -Porg.gradle.java.installations.auto-download=false
       - name: Keep the site
         if: matrix.java == 21
         uses: actions/upload-artifact@v5
         with:
           name: site
-          path: build/site
+          path: cimiento-site/build/site
       - name: Test reports
         if: failure()
         uses: actions/upload-artifact@v5

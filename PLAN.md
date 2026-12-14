@@ -137,7 +137,7 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 
 ## Waiting on
 
-- Releases of Abanico, Ladrillo and Huella on Maven Central. Until then the template uses included builds; the
+- Releases of Abanico, Ladrillo and Huella on Maven Central. Until then the template holds what does not need them; the
   command line ships only when it can name released versions.
 - Huella's capture and replay (its phases 3 and 4) before phase 4 here.
 

@@ -1,48 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cimiento · The foundation for JavaFX apps</title>
-<meta name="description" content="Cimiento is the opinionated starting point for JavaFX apps: it wires Abanico, Ladrillo and Huella together and sets up themes, a splash screen, translations and installers.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1E1530">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  :root { --ground: #F8F4F4; --surface: #FFFFFF; --ink: #1E1530; --muted: #5A5068; --border: #E6DFE6; --link: #9B2C8F; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ground: #1E1530; --surface: #2A2140; --ink: #F8F4F4; --muted: #B9AFC6; --border: #3E3356; --link: #FF8A3D; }
-    .logo-light { display: none; }
-  }
-  @media (prefers-color-scheme: light) { .logo-dark { display: none; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--ground);
-         color: var(--ink); font: 400 17px/1.6 Inter, system-ui, sans-serif; }
-  main { max-width: 640px; padding: 64px 24px; }
-  h1 { margin: 0 0 32px; line-height: 0; }
-  .logo { width: 280px; height: auto; }
-  .tagline { font: 700 20px/1.3 Sora, sans-serif; letter-spacing: -0.01em; color: var(--muted); margin: -8px 0 20px; }
-  .lead { font: 700 28px/1.25 Sora, sans-serif; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 16px; }
-  p { margin: 0 0 16px; color: var(--muted); }
-  a { color: var(--link); font-weight: 500; }
-  code { font-family: "JetBrains Mono", monospace; font-size: 15px; }
-</style>
-</head>
-<body>
-<main>
-  <h1><img class="logo logo-light" src="cimiento-logo.svg" alt="Cimiento"><img class="logo logo-dark" src="cimiento-logo-reversed.svg" alt="Cimiento"></h1>
-  <p class="lead">The foundation for your JavaFX app.</p>
-  <p class="tagline">Start on solid ground, keep building.</p>
-  <p>Cimiento is the opinionated starting point for JavaFX apps. It wires <a href="/abanico/">Abanico</a>,
-     <a href="/ladrillo/">Ladrillo</a> and <a href="/huella/">Huella</a> together and sets up the work that isn't about
-     components at all: themes, a splash screen, translations and installers. You start from a working app, then keep
-     building on it.</p>
-  <p><em>Cimiento</em> is Spanish for "foundation": the first part of a building, the part that stays, and the part everything
-     else stands on.</p>
-  <p>Nothing is released yet: a first template app builds, with its settings, splash screen, words and installers; the
-     libraries come in when they are on Maven Central.</p>
-</main>
-</body>
-</html>
+<section class="hero">
+  <div class="wrap">
+    <h1>The foundation for your JavaFX app.</h1>
+    <p class="tagline">Start on solid ground, keep building.</p>
+    <p class="lead">Cimiento is the opinionated starting point for JavaFX apps: a template and a command line. One
+      command makes an app with a main window, settings, a splash screen, its words in two languages and installers
+      for Windows, macOS and Linux. You start from a working app, then keep building on it.</p>
+    <div class="actions">
+      <a class="button primary" href="docs/guide.html">Read the guide</a>
+      <a class="button secondary" href="docs/decisions.html">How it is decided</a>
+    </div>
+    <p class="note">Nothing is released yet. Every page on this site says what works today and what is still a design.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2><span class="badge works">Works</span> Today</h2>
+    <p class="intro">Built and tested in CI on Java 17, 21 and 25; the command line also on Java 8.</p>
+    <div class="features">
+      <div><h3>An app from the template</h3><p><code>cimiento new app "Field Notes"</code>: a Java 17+ app with its name,
+        id and vendor filled in, a main window that remembers its place, a settings page and a splash screen.</p></div>
+      <div><h3>Its words</h3><p>English and Spanish in resource bundles, checked key by key by a test.
+        <code>cimiento add language fr</code> adds one, with every key marked to translate.</p></div>
+      <div><h3>Installers</h3><p><code>cimiento package</code>: <code>.dmg</code>, <code>.msi</code>,
+        <code>.deb</code> and <code>.rpm</code>, with a Java runtime trimmed to the app. Not signed: signing is a
+        person's, and documented.</p></div>
+      <div><h3>A check</h3><p><code>cimiento doctor</code>: the Java, the tools the installers need, the app's names,
+        icon and translations.</p></div>
+      <div><h3>For agents</h3><p>Every command takes <code>--json</code>, and <code>cimiento mcp</code> offers them as
+        the tools of an MCP server, with the guide as a resource.</p></div>
+      <div><h3>Run twice, nothing changes</h3><p>Every command says what it would do with <code>--dry-run</code>, and
+        changes nothing the second time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2><span class="badge planned">Planned</span> With the libraries</h2>
+    <p class="intro">When Abanico, Ladrillo and Huella are on Maven Central, a new app starts with them wired together.</p>
+    <div class="features">
+      <div><h3>Components and a workbench</h3><p>The app's own component library, every component in its variants on
+        <a href="https://vimagox.co/abanico/">Abanico</a>'s workbench.</p></div>
+      <div><h3>Themes</h3><p>Light, dark and high contrast from <a href="https://vimagox.co/ladrillo/">Ladrillo</a>,
+        switched at runtime and remembered.</p></div>
+      <div><h3>Recordings</h3><p><a href="https://vimagox.co/huella/">Huella</a> on by default: what a person does,
+        kept locally, ready for a bug report.</p></div>
+    </div>
+    <p class="more"><a href="docs/plan.html">The plan, phase by phase</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="intro"><em>Cimiento</em> is Spanish for "foundation": the first part of a building, the part that stays,
+      and the part everything else stands on.</p>
+  </div>
+</section>

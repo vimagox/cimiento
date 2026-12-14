@@ -8,3 +8,5 @@ rootProject.name = "cimiento"
 // The command line. The template in templates/app/ is a build of its own (templates/try.sh), and also inside the
 // command line's jar, for `cimiento new app`.
 include("cimiento")
+// The site, vimagox.co/cimiento: site/ and the Markdown pages site/docs.txt lists. Not published.
+include("cimiento-site")

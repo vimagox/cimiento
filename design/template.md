@@ -1,5 +1,7 @@
 # The template, before the libraries
 
+Status: works.
+
 `templates/app/` is a Java 17+ app on OpenJFX (21 on Java 17 to 22, 25 on 23 and later). It does not use Abanico,
 Ladrillo or Huella yet: they come in when they are on Maven Central, so the template never depends on sources beside it.
 Until then it holds what does not need them.

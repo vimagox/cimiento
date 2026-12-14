@@ -19,6 +19,10 @@ translations and installers. Read `PLAN.md` (what it is and what comes when) bef
 - Words: Cimiento (capital C in prose; the logo is lowercase), app, component, variant, workbench, theme, translation,
   installer, recording, step.
 - Brand: the files in `brand/` are copied from the brand book; never redraw or edit them.
-- `site/` is vimagox.co/cimiento, published by CI from `main` with the favicon and logos from `brand/`.
+- `site/` is vimagox.co/cimiento, published by CI from `main` with the favicon and logos from `brand/`: its landing
+  page, and the Markdown pages `site/docs.txt` lists (`./gradlew :cimiento-site:site`).
+- Designs are written in `design/` before they are built, with a `Status:` line after the title (works, next,
+  planned, idea); decisions, with why and what was turned down, in `design/decisions.md`. Only what works is written
+  as instructions.
 - Commits: one line with the general idea, no trailers, the GitHub no-reply email in this repository's git config.
 - LF line endings.

@@ -1,0 +1,11 @@
+# The site's pages, in order: a section's name on a line of its own, then its pages, by their paths in the
+# repository. A page's title is its first heading; its status, a "Status: works" line after it (SiteBuilder).
+Use it
+cimiento/src/main/resources/co/vimagox/cimiento/guide.md
+Design
+design/template.md
+design/installers.md
+design/command-line.md
+Decisions
+design/decisions.md
+PLAN.md

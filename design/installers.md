@@ -1,5 +1,7 @@
 # Installers
 
+Status: works. Not signed: signing is documented, for a person to do.
+
 `./gradlew :app:package` builds the installers for the system it runs on, from the JDK of `-Pjdk`; CI builds them on
 Windows, macOS and Linux and keeps them. No plugin: two `Exec` tasks in `buildSrc/app-installer`.
 

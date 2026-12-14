@@ -6,6 +6,7 @@ Design
 design/template.md
 design/installers.md
 design/command-line.md
+design/documents.md
 Decisions
 design/decisions.md
 PLAN.md

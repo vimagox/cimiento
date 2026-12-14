@@ -5,12 +5,12 @@ component library and a workbench, with Abanico, Ladrillo and Huella wired toget
 components already set up: themes, a splash screen, translations and installers. People and agents start from it, then
 keep building.
 
-Brand book: https://claude.ai/artifact/NjJwnY3W19VwXyjNEjHN4g (the family's Sunset palette, Sora, Inter and JetBrains
-Mono; the logo is the stepped courses). The files are in `brand/`.
+The brand is the family's Sunset palette, Sora, Inter and JetBrains Mono; the logo is the stepped courses. The
+files, and how to use them, are in `brand/`.
 
 ## Decided
 
-- Repository `vimagox/cimiento` (public, MIT), local at `~/git/x/cimiento`.
+- Repository `vimagox/cimiento` (public, MIT).
 - Maven `co.vimagox:cimiento`, package `co.vimagox.cimiento`.
 - **Not a fourth library.** Abanico, Ladrillo and Huella each do one thing and stay small; Cimiento is the layer that
   wires them together and decides for the app. Nothing in the three libraries depends on Cimiento, and nothing from

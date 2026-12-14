@@ -47,7 +47,9 @@ The app was made with Cimiento. `cimiento guide` says how to work on it; `cimien
   file there and a name in `Themes.THEMES`, with its words (`settings.theme.<name>`).
 - **A component of the app's own goes in `components/`**, with its variants in `workbench/` beside
   `EmptyStateVariants` (and a line in `META-INF/services`), before any window uses it. `./gradlew :workbench:abanicoGuide`
-  says how to build one with Abanico.
+  says how to build one with Abanico. Ladrillo's components show in the workbench too, after the app's own.
+- **Accepting a component is a person's**, in the workbench. It records the name in `-Papprover`, else the computer's
+  user name: never set one for a person.
 - **Components come from [Ladrillo](https://vimagox.co/ladrillo/)** before a control of the app's own: fields with a
   typed value and checks, search, overlays, notices. They follow the theme. Their few words (a check's message, a
   prompt) come from Ladrillo in the app's language; a key of Ladrillo's in `messages.properties` beats its own.

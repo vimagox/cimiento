@@ -9,6 +9,8 @@ plugins {
 dependencies {
     implementation(project(":components"))
     implementation(libs.abanico.app)
+    // Ladrillo's components in their variants, after the app's own: to look at one before using it
+    implementation(libs.ladrillo.variants)
     testImplementation(libs.abanico.test)
 }
 
@@ -25,4 +27,6 @@ application {
 tasks.named<JavaExec>("run") {
     // the Source tab reads the variants from here
     workingDir = projectDir
+    // who accepts a component, as the acceptances record it: -Papprover="Your Name", else this computer's user name
+    findProperty("approver")?.let { systemProperty("abanico.approver", it) }
 }

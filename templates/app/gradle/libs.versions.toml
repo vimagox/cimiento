@@ -11,6 +11,7 @@ junit4 = { module = "junit:junit", version.ref = "junit4" }
 hamcrest = { module = "org.hamcrest:hamcrest", version.ref = "hamcrest" }
 testfx-core = { module = "org.testfx:testfx-core", version.ref = "testfx" }
 ladrillo = { module = "co.vimagox.ladrillo:ladrillo", version.ref = "ladrillo" }
+ladrillo-variants = { module = "co.vimagox.ladrillo:ladrillo-variants", version.ref = "ladrillo" }
 huella = { module = "co.vimagox.huella:huella", version.ref = "huella" }
 huella-control = { module = "co.vimagox.huella:huella-control", version.ref = "huella" }
 abanico-app = { module = "co.vimagox.abanico:abanico-app", version.ref = "abanico" }

@@ -87,7 +87,10 @@ AGENTS.md, CLAUDE.md  the rules for agents working on the app
 - **Components** come from [Ladrillo](https://vimagox.co/ladrillo/), which follows the theme and writes its few words
   in the app's language. The app's own go in `components/`, each shown in its variants and themes on
   [Abanico](https://vimagox.co/abanico/)'s workbench (`./gradlew :workbench:run`), where
-  `./gradlew :workbench:abanicoCheck` checks every one and a person can accept a whole component once it looks right.
+  `./gradlew :workbench:abanicoCheck` checks every one. Ladrillo's components are there too, after the app's own, to look at before using one. A person can accept a whole
+  component there once it looks right; the acceptance records their name from `-Papprover="Your Name"` (or
+  `approver=Your Name` in `~/.gradle/gradle.properties`), else this computer's user name, which a public repository
+  would publish.
 - **Recordings**: [Huella](https://vimagox.co/huella/) records what the person does as steps, on their machine. Its
   recording bar (Shortcut+Shift+R) and its control for local tools are settings, off until the person turns them on.
   A test can play a recorded `.huella` script in the main window.

@@ -18,7 +18,9 @@ versions released on Maven Central, never sources beside it.
   main window.
 - **Abanico.** `components/` holds the app's own components (`EmptyState`, which the main window uses, is the example)
   and the themes' stylesheets. `workbench/` shows each in its variants and in each theme (`Abanico.theme`), and
-  `WorkbenchChecksTest` checks every variant without pictures: a person looks at them in the workbench.
+  `WorkbenchChecksTest` checks every variant without pictures: a person looks at them in the workbench. Ladrillo's
+  variants (`ladrillo-variants`) show after the app's own, unchecked. `:workbench:run` passes `-Papprover` on as the
+  name an acceptance records.
 - `Settings`: one `settings.properties` in the system's place for an app's settings (`~/Library/Application Support/<name>`,
   `%APPDATA%\<name>`, `$XDG_CONFIG_HOME/<name-in-lowercase>`), or `app.home`. Written to a new file, then moved over the
   old one. The main window's place and size, the language, the theme, the splash screen and Huella's two switches.

@@ -34,8 +34,11 @@ gradle.properties     the app's name, id, vendor, version and Java
 - **Recordings**: [Huella](https://vimagox.co/huella/) records what the person does, on their machine. Its recording
   bar (Shortcut+Shift+R) and the control for local tools are settings, off until the person turns them on.
 - **Components** are built in `components/`, and each is shown in its variants on the
-  [Abanico](https://vimagox.co/abanico/) workbench, where `./gradlew :workbench:abanicoCheck` checks every one. A
-  person can accept a whole component there once it looks right.
+  [Abanico](https://vimagox.co/abanico/) workbench, where `./gradlew :workbench:abanicoCheck` checks every one.
+  Ladrillo's components are there too, after the app's own, to look at before using one. A person can accept a whole
+  component there once it looks right; the acceptance records their name from `-Papprover="Your Name"` (or
+  `approver=Your Name` in `~/.gradle/gradle.properties`), else this computer's user name, which a public repository
+  would publish.
 - **Words** are in `app/src/main/resources/com/example/app/messages*.properties`: English first, then Spanish. A test
   fails when a language is missing a key. A new language is `cimiento add language <tag>`: a file, and a line in `Messages.LANGUAGES`.
 - **The splash screen** shows while the app starts (`App.init`, the place for slow work at start), with the progress the

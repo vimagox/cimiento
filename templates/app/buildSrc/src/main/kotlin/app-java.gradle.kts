@@ -56,9 +56,11 @@ tasks.withType<Test>().configureEach {
 
 // A module that runs: JavaFX on the module path, as the installers' runtime has it, and the rest on the class path.
 pluginManager.withPlugin("application") {
+    // the project's source sets, read here: inside the task's block, the<...>() would look on the task
+    val main = project.the<SourceSetContainer>()["main"]
     tasks.named<JavaExec>("run") {
         javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
-        val all = the<SourceSetContainer>()["main"].runtimeClasspath
+        val all = main.runtimeClasspath
         classpath = all.filter { !it.name.startsWith("javafx-") }
         val javafx = all.filter { it.name.startsWith("javafx-") }
         jvmArgumentProviders.add(CommandLineArgumentProvider {

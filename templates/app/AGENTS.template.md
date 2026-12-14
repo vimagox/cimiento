@@ -8,6 +8,9 @@ Guidance for AI agents (and people) working on this app.
 app/          the app. Main (starts it, with the splash screen or not), App (init, start, stop), MainWindow,
               SettingsPage, Settings (settings.properties), Messages (the words), Themes (themes/*.css),
               Recording (Huella), Splash, Icons, AppInfo.
+components/   the app's own components (EmptyState is the example), and themes/light.css, themes/dark.css.
+workbench/    each component's variants (EmptyStateVariants, listed in META-INF/services), shown and checked with
+              Abanico: Workbench (its main), WorkbenchChecksTest.
 brand/        icon.png: the one source of the app's icons; the build makes the rest.
 buildSrc/     app-java: Java (-Pjdk, 17 or later) and OpenJFX, headless tests (Monocle).
               app-installer: appIcons, appRuntime (jlink), appImage and package (jpackage).
@@ -20,6 +23,8 @@ docs/         signing.md.
 ./gradlew build                 # compile and test, headless
 ./gradlew :app:run              # the app
 ./gradlew :app:package          # the installer for this system
+./gradlew :workbench:run        # the components in their variants and themes
+./gradlew :workbench:abanicoCheck   # every variant builds and keeps the accessibility rules
 ```
 
 ## Cimiento
@@ -40,6 +45,9 @@ The app was made with Cimiento. `cimiento guide` says how to work on it; `cimien
 - **Looks go in `app.css`**, with JavaFX's looked-up colours (`-fx-base`, `-fx-accent`, `-fx-mid-text-color`), never a
   colour in code. A theme (`themes/light.css`, `themes/dark.css`) sets those colours and nothing else; a new one is a
   file there and a name in `Themes.THEMES`, with its words (`settings.theme.<name>`).
+- **A component of the app's own goes in `components/`**, with its variants in `workbench/` beside
+  `EmptyStateVariants` (and a line in `META-INF/services`), before any window uses it. `./gradlew :workbench:abanicoGuide`
+  says how to build one with Abanico.
 - **Components come from [Ladrillo](https://vimagox.co/ladrillo/)** before a control of the app's own: fields with a
   typed value and checks, search, overlays, notices. They follow the theme. Their few words (a check's message, a
   prompt) come from Ladrillo in the app's language; a key of Ladrillo's in `messages.properties` beats its own.

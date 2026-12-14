@@ -88,14 +88,14 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 - This repository: README, brand, PLAN, AGENTS. Done.
 - Gradle build as Abanico's and Huella's; CI. A `cimiento` module for the command line. Done.
 - `templates/app/` as the first, hand-written app: one window, settings, its tests. Done. One component in
-  `components/` (Done) and its workbench (with Abanico).
+  `components/` and its workbench. Done.
 - `templates/try.sh`: builds the template as a new app gets it, with the libraries' released versions. Done.
 
 ### 1. Themes
 
 - Light and dark in the template, chosen on the settings page, shown at once and remembered. Done in 0.1.0. High
   contrast, and a theme menu, next.
-- The workbench shows each component in every theme.
+- The workbench shows each component in every theme. Done.
 - Tests: every theme loads without a CSS warning; text reaches 4.5:1 on its background in each.
 
 ### 2. Splash screen

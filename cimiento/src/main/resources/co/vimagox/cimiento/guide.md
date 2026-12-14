@@ -64,7 +64,9 @@ The same commands as the tools of an MCP server on stdin and stdout: `guide`, `n
 ## What an app holds
 
 ```
-app/                  the app: Main, App, MainWindow, SettingsPage, Settings, Messages, Splash, Icons, AppInfo
+app/                  the app: Main, App, MainWindow, SettingsPage, Settings, Messages, Themes, Recording, Splash
+components/           the app's own components, and its themes
+workbench/            every component in its variants and themes, with Abanico: ./gradlew :workbench:run
 brand/icon.png        the app's icon: every window, installer and system icon is made from it
 buildSrc/             Java and JavaFX for every module; jlink and jpackage for the installers
 docs/signing.md       how a person signs and notarizes the installers
@@ -83,7 +85,9 @@ AGENTS.md, CLAUDE.md  the rules for agents working on the app
 - **Looks** go in `app.css`, with JavaFX's looked-up colours. Light and dark themes switch at once from the settings
   page; each is a stylesheet in `themes/` that sets those colours.
 - **Components** come from [Ladrillo](https://vimagox.co/ladrillo/), which follows the theme and writes its few words
-  in the app's language.
+  in the app's language. The app's own go in `components/`, each shown in its variants and themes on
+  [Abanico](https://vimagox.co/abanico/)'s workbench (`./gradlew :workbench:run`), where
+  `./gradlew :workbench:abanicoCheck` checks every one and a person can accept a whole component once it looks right.
 - **Recordings**: [Huella](https://vimagox.co/huella/) records what the person does as steps, on their machine. Its
   recording bar (Shortcut+Shift+R) and its control for local tools are settings, off until the person turns them on.
   A test can play a recorded `.huella` script in the main window.

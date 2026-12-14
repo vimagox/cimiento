@@ -4,6 +4,7 @@ hamcrest = "2.2"
 testfx = "4.0.18"
 ladrillo = "0.1.0"
 huella = "0.1.0"
+abanico = "0.2.0"
 
 [libraries]
 junit4 = { module = "junit:junit", version.ref = "junit4" }
@@ -12,3 +13,8 @@ testfx-core = { module = "org.testfx:testfx-core", version.ref = "testfx" }
 ladrillo = { module = "co.vimagox.ladrillo:ladrillo", version.ref = "ladrillo" }
 huella = { module = "co.vimagox.huella:huella", version.ref = "huella" }
 huella-control = { module = "co.vimagox.huella:huella-control", version.ref = "huella" }
+abanico-app = { module = "co.vimagox.abanico:abanico-app", version.ref = "abanico" }
+abanico-test = { module = "co.vimagox.abanico:abanico-test", version.ref = "abanico" }
+
+[plugins]
+abanico = { id = "co.vimagox.abanico", version.ref = "abanico" }

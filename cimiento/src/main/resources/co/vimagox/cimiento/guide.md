@@ -3,6 +3,16 @@
 Cimiento makes JavaFX apps that start on solid ground: a main window, settings, a splash screen, translations and
 installers, ready on day one. This guide is the same for people and for agents (`cimiento guide`).
 
+## Install
+
+Download `cimiento-0.1.0.zip` from [the release](https://github.com/vimagox/cimiento/releases/tag/v0.1.0), unzip it,
+and put its `bin` folder on your PATH. `cimiento` runs on Java 8 or later; the apps it makes build on Java 17 or
+later, with Gradle, which each app carries.
+
+```sh
+cimiento version
+```
+
 ## Start an app
 
 ```sh

@@ -20,8 +20,20 @@ stands on.
 - **Cimiento** is the foundation: an app that wires them together, ready to build on.
 - **Huella** is the replay button: what a person did in the app, step by step.
 
-The template app (`templates/app/`) builds, with its settings, splash screen, words and installers, and with Abanico,
-Ladrillo and Huella wired together at their released versions. [`PLAN.md`](PLAN.md) says what comes when.
+## Install
+
+Cimiento 0.1.0 is a command line that runs on Java 8 or later. Download `cimiento-0.1.0.zip` from the
+[release](https://github.com/vimagox/cimiento/releases/tag/v0.1.0), unzip it, and put its `bin` folder on your PATH.
+The apps it makes build on Java 17 or later. Then:
+
+```sh
+cimiento new app "Field Notes" --id com.acme.notes --vendor "Acme"
+cd field-notes
+./gradlew :app:run
+```
+
+[The guide](https://vimagox.co/cimiento/docs/guide.html) has the rest, and [`PLAN.md`](PLAN.md) says what comes
+next. The jar is also on Maven Central as `co.vimagox.cimiento:cimiento`.
 
 ## License
 

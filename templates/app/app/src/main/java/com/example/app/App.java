@@ -18,7 +18,7 @@ public class App extends Application {
         notifyPreloader(new ProgressNotification(0.3));
         settings = Settings.load(Settings.folder(info));
         notifyPreloader(new ProgressNotification(0.6));
-        words = Messages.of(settings);
+        words = Messages.of(settings).shareWithLadrillo();
         notifyPreloader(new ProgressNotification(1.0));
     }
 

@@ -80,7 +80,13 @@ AGENTS.md, CLAUDE.md  the rules for agents working on the app
 - **Settings** go through `Settings`: one file, `settings.properties`, in the system's place for an app's settings.
   The main window's place and size are remembered there.
 - **Slow work at start** goes in `App.init`, which reports its progress to the splash screen.
-- **Looks** go in `app.css`, with JavaFX's looked-up colours.
+- **Looks** go in `app.css`, with JavaFX's looked-up colours. Light and dark themes switch at once from the settings
+  page; each is a stylesheet in `themes/` that sets those colours.
+- **Components** come from [Ladrillo](https://vimagox.co/ladrillo/), which follows the theme and writes its few words
+  in the app's language.
+- **Recordings**: [Huella](https://vimagox.co/huella/) records what the person does as steps, on their machine. Its
+  recording bar (Shortcut+Shift+R) and its control for local tools are settings, off until the person turns them on.
+  A test can play a recorded `.huella` script in the main window.
 - **Installers**: `cimiento package` (or `./gradlew :app:package`) makes the one for this system (`.dmg`, `.msi`, `.deb` and `.rpm`), with a
   Java runtime trimmed to the app's modules. They are not signed: `docs/signing.md` says how a person does it.
 

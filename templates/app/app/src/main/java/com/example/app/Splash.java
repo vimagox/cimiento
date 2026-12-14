@@ -38,7 +38,7 @@ public class Splash extends Preloader {
         box.getStyleClass().add("splash");
 
         Scene scene = new Scene(box);
-        scene.getStylesheets().add(Splash.class.getResource("app.css").toExternalForm());
+        Themes.apply(scene, Themes.of(Settings.load(Settings.folder(info))));
         stage.initStyle(StageStyle.UNDECORATED);
         stage.getIcons().setAll(Icons.all());
         stage.setTitle(info.name());

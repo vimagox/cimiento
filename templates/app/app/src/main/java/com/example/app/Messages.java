@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
+import co.vimagox.ladrillo.Words;
 
 /** The app's words, from the messages bundles beside this class, in one language. */
 public final class Messages {
@@ -17,9 +18,23 @@ public final class Messages {
 
     public Messages(Locale locale) {
         this.locale = locale;
-        // the base bundle is English: never fall back to the system's language instead
-        this.bundle = ResourceBundle.getBundle("com.example.app.messages", locale,
+        this.bundle = bundle(locale);
+    }
+
+    /** The app's words in {@code locale}; the base bundle is English, never the system's language instead. */
+    static ResourceBundle bundle(Locale locale) {
+        return ResourceBundle.getBundle("com.example.app.messages", locale,
                 ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_PROPERTIES));
+    }
+
+    /**
+     * Ladrillo's components write their few words (a check's message, a search prompt) in this language, and a key in
+     * the app's messages beats Ladrillo's own: its keys are in Ladrillo's words.properties.
+     */
+    public Messages shareWithLadrillo() {
+        Words.setLocale(locale);
+        Words.addBundle(Messages::bundle);
+        return this;
     }
 
     /** The words in the language the settings name, else the system's. */

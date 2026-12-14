@@ -6,7 +6,8 @@ Guidance for AI agents (and people) working on this app.
 
 ```
 app/          the app. Main (starts it, with the splash screen or not), App (init, start, stop), MainWindow,
-              SettingsPage, Settings (settings.properties), Messages (the words), Splash, Icons, AppInfo.
+              SettingsPage, Settings (settings.properties), Messages (the words), Themes (themes/*.css),
+              Recording (Huella), Splash, Icons, AppInfo.
 brand/        icon.png: the one source of the app's icons; the build makes the rest.
 buildSrc/     app-java: Java (-Pjdk, 17 or later) and OpenJFX, headless tests (Monocle).
               app-installer: appIcons, appRuntime (jlink), appImage and package (jpackage).
@@ -37,7 +38,15 @@ The app was made with Cimiento. `cimiento guide` says how to work on it; `cimien
 - **Slow work at start goes in `App.init`**, off the JavaFX thread, reporting its progress with
   `notifyPreloader(new ProgressNotification(...))`; never in `start`.
 - **Looks go in `app.css`**, with JavaFX's looked-up colours (`-fx-base`, `-fx-accent`, `-fx-mid-text-color`), never a
-  colour in code.
+  colour in code. A theme (`themes/light.css`, `themes/dark.css`) sets those colours and nothing else; a new one is a
+  file there and a name in `Themes.THEMES`, with its words (`settings.theme.<name>`).
+- **Components come from [Ladrillo](https://vimagox.co/ladrillo/)** before a control of the app's own: fields with a
+  typed value and checks, search, overlays, notices. They follow the theme. Their few words (a check's message, a
+  prompt) come from Ladrillo in the app's language; a key of Ladrillo's in `messages.properties` beats its own.
+- **Huella records what the person does**, on this machine only. Its recording bar (Shortcut+Shift+R) and its control
+  for local tools are each behind a setting, off until the person turns them on: never turn them on in code. Give a
+  control the person uses an id (`setId("save")`), so a recorded step names it in a way that survives new words and
+  layouts. Tests can play a `.huella` script in the main window (`RecordingTest`).
 - **Icons come from `brand/icon.png`**: never add an icon file of another size or format by hand.
 - **Releasing is a person's.** Never create, read or move a signing key, a certificate or a store account; signing is
   described in `docs/signing.md`, not automated.

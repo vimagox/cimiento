@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
+import co.vimagox.ladrillo.field.LadSegmentedControl;
 
 /** The settings, on one page: changed when the person presses OK. */
 public final class SettingsPage {
@@ -46,25 +47,55 @@ public final class SettingsPage {
         restart.setWrapText(true);
         restart.getStyleClass().add("settings-note");
 
+        LadSegmentedControl<String> theme = LadSegmentedControl.of(Themes.of(settings), new StringConverter<>() {
+            @Override
+            public String toString(String name) {
+                return name == null ? "" : words.get("settings.theme." + name);
+            }
+
+            @Override
+            public String fromString(String text) {
+                throw new UnsupportedOperationException();
+            }
+        }, Themes.THEMES);
+        theme.setId("theme");
+        Label themeLabel = new Label(words.get("settings.theme"));
+        themeLabel.setLabelFor(theme);
+
         CheckBox splash = new CheckBox(words.get("settings.splash"));
         splash.setId("splash");
         splash.setSelected(settings.get(Settings.SPLASH, true));
+
+        CheckBox bar = new CheckBox(words.get("settings.recording.bar", Recording.SHORTCUT.getDisplayText()));
+        bar.setId("recording-bar");
+        bar.setSelected(settings.get(Settings.RECORDING_BAR, false));
+        CheckBox tools = new CheckBox(words.get("settings.recording.tools", info.name()));
+        tools.setId("recording-tools");
+        tools.setSelected(settings.get(Settings.RECORDING_TOOLS, false));
 
         GridPane grid = new GridPane();
         grid.getStyleClass().add("settings");
         grid.addRow(0, languageLabel, language);
         grid.add(restart, 1, 1);
-        grid.add(splash, 0, 2, 2, 1);
+        grid.addRow(2, themeLabel, theme);
+        grid.add(splash, 0, 3, 2, 1);
+        grid.add(bar, 0, 4, 2, 1);
+        grid.add(tools, 0, 5, 2, 1);
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.initOwner(owner);
         dialog.setTitle(words.get("settings.title"));
         dialog.getDialogPane().setContent(grid);
         dialog.getDialogPane().getButtonTypes().setAll(ButtonType.OK, ButtonType.CANCEL);
-        dialog.getDialogPane().getStylesheets().add(SettingsPage.class.getResource("app.css").toExternalForm());
+        Themes.apply(dialog.getDialogPane(), Themes.of(settings));
         dialog.showAndWait().filter(b -> b == ButtonType.OK).ifPresent(b -> {
             settings.set(Settings.LANGUAGE, language.getValue());
             settings.set(Settings.SPLASH, splash.isSelected());
+            settings.set(Settings.RECORDING_BAR, bar.isSelected());
+            settings.set(Settings.RECORDING_TOOLS, tools.isSelected());
+            // a theme shows at once, in every window
+            settings.set(Settings.THEME, theme.getValue());
+            Themes.applyToAll(theme.getValue());
             settings.save();
         });
     }

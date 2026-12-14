@@ -1,0 +1,9 @@
+/* The dark theme: Modena's looked-up colours, darker. The app's and Ladrillo's components follow them. */
+.root {
+    -fx-base: #2B2B2B;                        /* controls */
+    -fx-background: #1E1E1E;                  /* windows and panes */
+    -fx-control-inner-background: #252525;    /* the inside of fields, lists and cards */
+    -fx-selection-bar-non-focused: #3A3A3A;   /* a selected row in a list that is not focused */
+    -fx-accent: #4A90D9;
+    -fx-focus-color: #4A90D9;
+}

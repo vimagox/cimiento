@@ -22,6 +22,12 @@ public final class Settings {
     public static final String SPLASH = "splash";
     /** The language of the app's words, as a language tag; empty for the system's. */
     public static final String LANGUAGE = "language";
+    /** The theme, one of {@link Themes#THEMES}. */
+    public static final String THEME = "theme";
+    /** Huella's recording bar on its shortcut: off until the person turns it on. */
+    public static final String RECORDING_BAR = "recording.bar";
+    /** Huella's control, which lets tools on this computer run steps in the app: off until the person allows it. */
+    public static final String RECORDING_TOOLS = "recording.tools";
 
     private final Path file;
     private final Properties values = new Properties();

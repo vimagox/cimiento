@@ -25,6 +25,7 @@ public final class MainWindow {
     private final AppInfo info;
     private final Settings settings;
     private final Messages words;
+    private Recording recording;
 
     public MainWindow(AppInfo info, Settings settings, Messages words) {
         this.info = info;
@@ -32,28 +33,42 @@ public final class MainWindow {
         this.words = words;
     }
 
+    /** Huella's bar and control in this window, once it shows. */
+    Recording recording() {
+        return recording;
+    }
+
     public void show(Stage stage) {
         Label empty = new Label(words.get("main.empty"));
+        empty.setId("main-empty");
         empty.getStyleClass().add("main-empty");
         BorderPane root = new BorderPane(empty);
         root.setTop(menu(stage));
         root.getStyleClass().add("main");
 
         Scene scene = new Scene(root, settings.get(WIDTH, 960.0), settings.get(HEIGHT, 640.0));
-        scene.getStylesheets().add(MainWindow.class.getResource("app.css").toExternalForm());
+        Themes.apply(scene, Themes.of(settings));
         stage.setScene(scene);
         stage.setTitle(info.name());
         stage.getIcons().setAll(Icons.all());
         place(stage);
-        stage.setOnHidden(e -> remember(stage));
+        stage.setOnHidden(e -> {
+            remember(stage);
+            recording.close();
+        });
         stage.show();
+        recording = new Recording(stage);
+        recording.apply(settings);
     }
 
     private MenuBar menu(Stage stage) {
         MenuItem settingsItem = new MenuItem(words.get("menu.file.settings"));
         settingsItem.setId("settings");
         settingsItem.setAccelerator(KeyCombination.keyCombination("Shortcut+Comma"));
-        settingsItem.setOnAction(e -> new SettingsPage(info, settings, words).showAndWait(stage));
+        settingsItem.setOnAction(e -> {
+            new SettingsPage(info, settings, words).showAndWait(stage);
+            recording.apply(settings);
+        });
         MenuItem quit = new MenuItem(words.get("menu.file.quit"));
         quit.setId("quit");
         quit.setAccelerator(KeyCombination.keyCombination("Shortcut+Q"));

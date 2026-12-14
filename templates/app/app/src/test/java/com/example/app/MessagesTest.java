@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.TreeSet;
+import co.vimagox.ladrillo.Words;
+import org.junit.After;
 import org.junit.Test;
 
 /** Every language has every key, none empty, each a pattern MessageFormat reads. */
@@ -75,5 +77,18 @@ public class MessagesTest {
     @Test
     public void aMissingKeyShows() {
         assertEquals("!no.such.key!", new Messages(Locale.ENGLISH).get("no.such.key"));
+    }
+
+    @After
+    public void forgetLadrillosWords() {
+        Words.reset();
+    }
+
+    @Test
+    public void ladrilloWritesInTheAppsLanguageAndReadsTheAppsWordsFirst() {
+        new Messages(Locale.forLanguageTag("es")).shareWithLadrillo();
+        assertEquals(Locale.forLanguageTag("es"), Words.getLocale());
+        assertEquals("Buscar", Words.get("search.prompt"));     // Ladrillo's own Spanish
+        assertEquals("Tema", Words.get("settings.theme"));      // the app's words, through Ladrillo
     }
 }

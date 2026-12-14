@@ -89,15 +89,19 @@ public class AddLanguageTest {
     }
 
     @Test
-    public void doctorCountsWhatIsLeftToTranslate() {
+    public void doctorCountsWhatIsLeftToTranslate() throws Exception {
         run("add", "language", "fr");
+        java.util.Properties english = new java.util.Properties();
+        try (java.io.Reader r = Files.newBufferedReader(app.resolve(WORDS + "messages.properties"), StandardCharsets.UTF_8)) {
+            english.load(r);
+        }
         Doctor d = new Doctor("Mac OS X", Collections.<String, String>emptyMap());
         d.app(app);
         boolean warned = false;
         for (Doctor.Check c : d.checks()) {
             assertFalse(c.message, c.status.equals(Doctor.PROBLEM));
             if (c.area.equals("translations") && c.status.equals(Doctor.WARNING)) {
-                assertThat(c.message, containsString("fr: 13 keys still marked"));
+                assertThat(c.message, containsString("fr: " + english.size() + " keys still marked"));
                 warned = true;
             }
         }

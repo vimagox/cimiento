@@ -11,7 +11,7 @@ files, and how to use them, are in `brand/`.
 ## Decided
 
 - Repository `vimagox/cimiento` (public, MIT).
-- Maven `co.vimagox:cimiento`, package `co.vimagox.cimiento`.
+- Maven `co.vimagox.cimiento:cimiento`, package `co.vimagox.cimiento`.
 - **Not a fourth library.** Abanico, Ladrillo and Huella each do one thing and stay small; Cimiento is the layer that
   wires them together and decides for the app. Nothing in the three libraries depends on Cimiento, and nothing from
   Cimiento moves into them.

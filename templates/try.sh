@@ -6,6 +6,7 @@
 #   templates/try.sh -Pjdk=25                   # what follows goes to the copy's Gradle
 #   templates/try.sh :app:package               # ...its installers for this system, in app/build/installer
 #   TO=~/my-app templates/try.sh                # a copy of your choosing
+#   LOCAL=1 templates/try.sh                    # the libraries' candidates from Maven local (gradle/try-local.init.gradle.kts)
 #
 # JAVA_HOME: Java 17 or later, which the template's Gradle runs on. The app's own Java is a Gradle toolchain (-Pjdk).
 set -eu
@@ -24,4 +25,5 @@ mv "$to/CLAUDE.template.md" "$to/CLAUDE.md"
 echo "Its build"
 cd "$to"
 if [ $# -eq 0 ]; then set -- build; fi
+if [ -n "${LOCAL:-}" ]; then set -- --init-script "$root/gradle/try-local.init.gradle.kts" "$@"; fi
 ./gradlew "$@"

@@ -32,6 +32,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Build and test
         run: ./gradlew build -Pcimiento.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
+      - name: A release, staged and not signed (RELEASING.md)
+        if: matrix.java == 21
+        run: ./gradlew stageRelease -Pversion=0.0.1 -Pcentral.sign=false -Pcimiento.java=21 -Porg.gradle.java.installations.auto-download=false
       - name: The site (vimagox.co/cimiento)
         if: matrix.java == 21
         run: ./gradlew :cimiento-site:site -Pcimiento.java=21 -Porg.gradle.java.installations.auto-download=false

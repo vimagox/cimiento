@@ -41,11 +41,23 @@ public final class Cimiento {
     private Cimiento() {
     }
 
+    /**
+     * The {@code cimiento} command: runs one command and exits with its code.
+     *
+     * @param args the command and its arguments
+     */
     public static void main(String[] args) {
         System.exit(run(args, System.out, System.err));
     }
 
-    /** Runs one command; returns the exit code. */
+    /**
+     * Runs one command.
+     *
+     * @param args the command and its arguments, as on the command line
+     * @param out where the command's answer goes
+     * @param err where its complaints go
+     * @return the exit code: {@link #OK}, {@link #PROBLEMS}, {@link #USAGE} or {@link #FAILED}
+     */
     public static int run(String[] args, PrintStream out, PrintStream err) {
         List<String> all = Arrays.asList(args);
         String command = all.isEmpty() ? "help" : all.get(0);

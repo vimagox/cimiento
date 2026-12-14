@@ -4,6 +4,8 @@ plugins {
     application
 }
 
+apply(from = rootProject.file("gradle/central.gradle.kts"))
+
 description = "Cimiento: makes JavaFX apps that start with Abanico, Ladrillo and Huella wired together."
 
 application {

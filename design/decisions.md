@@ -3,6 +3,17 @@
 What has been decided, why, and what was turned down, newest first. A decision changes here first, then in the code.
 What is still open is at the end of [the plan](../PLAN.md#open).
 
+## 0.1.0: the libraries wired in, at the least that proves them
+
+*2026-12-14.* The first version ships when Abanico, Ladrillo and Huella are on Maven Central, with each wired in at
+the least that shows it works with the others: Ladrillo's components and `Words` with the app's own light and dark
+themes, Huella's recording bar and control behind settings, and the app's own components on Abanico's workbench. It is
+the command line's jar on Maven Central, `co.vimagox.cimiento:cimiento`, and its zip on a GitHub release.
+
+- **Why:** a sound first version sooner, which the next ones build on.
+- **Turned down for 0.1.0:** `new library`, `add component` and `add theme`, high contrast, a bug report with the
+  steps; Homebrew and other ways to install. They come next.
+
 ## The site shows what works and what is a design
 
 *2026-12-14.* Every page on vimagox.co/cimiento says its status: **works** (built, tested in CI, written as

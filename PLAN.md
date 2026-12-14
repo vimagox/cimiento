@@ -88,12 +88,13 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 - This repository: README, brand, PLAN, AGENTS. Done.
 - Gradle build as Abanico's and Huella's; CI. A `cimiento` module for the command line. Done.
 - `templates/app/` as the first, hand-written app: one window, settings, its tests. Done. One component in
-  `components/` and its workbench when Ladrillo and Abanico are on Maven Central.
-- `templates/try.sh`: builds the template as a new app gets it. Done. With the libraries, their released versions.
+  `components/` (Done) and its workbench (with Abanico).
+- `templates/try.sh`: builds the template as a new app gets it, with the libraries' released versions. Done.
 
 ### 1. Themes
 
-- Light, dark and high contrast in the template; a theme menu; the choice remembered.
+- Light and dark in the template, chosen on the settings page, shown at once and remembered. Done in 0.1.0. High
+  contrast, and a theme menu, next.
 - The workbench shows each component in every theme.
 - Tests: every theme loads without a CSS warning; text reaches 4.5:1 on its background in each.
 
@@ -105,14 +106,16 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 ### 3. Translations
 
 - Resource bundles, English and Spanish; the language in settings. Done.
-- Ladrillo's `Words` read the app's first (with Ladrillo).
+- Ladrillo's `Words` read the app's first. Done.
 - `cimiento add language`. Done.
 - Tests: no missing key in any language; a window laid out in the longest language does not cut a label.
 
 ### 4. Huella by default
 
-- Huella attached on start, recordings kept locally; a bug report with the steps; the recording bar behind a setting.
-- A Huella script in the template's tests that walks the main window.
+- Huella included in the app, recordings kept locally, the recording bar and the control for local tools each behind a
+  setting. Done. A bug report with the steps, next.
+- A Huella script in the template's tests, played in the main window. Done; walking the whole window comes with more
+  of it to walk.
 
 ### 5. Installers
 

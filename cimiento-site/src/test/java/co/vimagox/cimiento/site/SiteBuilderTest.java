@@ -43,7 +43,7 @@ public class SiteBuilderTest {
         file("site/site.css", "body {}");
         file("brand/favicon.svg", "<svg/>");
         file("guide.md", "# The guide\n\nRead [the design](design/a.md#why) and [the template](templates/app/).\n");
-        file("design/a.md", "# A design\n\nStatus: planned. Waits for the libraries.\n\nIt does this.\n\n## Why\n\n"
+        file("design/a.md", "# A design\n\nStatus: planned. Waits for `the libraries`.\n\nIt does this.\n\n## Why\n\n"
                 + "See [the guide](../guide.md) and [the build](../build.gradle.kts).\n");
     }
 
@@ -79,7 +79,7 @@ public class SiteBuilderTest {
         site("guide.md\ndesign/a.md\n");
         build();
         String design = read("docs/a.html");
-        assertThat(design, containsString("</h1>\n<p class=\"status\"><span class=\"badge planned\">Planned</span> Waits for the libraries.</p>"));
+        assertThat(design, containsString("</h1>\n<p class=\"status\"><span class=\"badge planned\">Planned</span> Waits for <code>the libraries</code>.</p>"));
         assertThat(design, not(containsString("Status:")));
         assertThat(read("docs/guide.html"), containsString("A design <span class=\"badge planned\">"));
         List<SiteBuilder.Doc> docs = new SiteBuilder(repo(), temp.getRoot().toPath()).docs();

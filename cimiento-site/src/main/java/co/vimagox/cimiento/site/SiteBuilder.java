@@ -108,12 +108,13 @@ public final class SiteBuilder {
             Doc d = docs.get(i);
             Node document = parser.parse(read(root.resolve(d.file)));
             Node statusLine = statusParagraph(document);
+            String note = statusLine == null ? "" : noteHtml(renderer.render(statusLine));
             if (statusLine != null) statusLine.unlink();
             String html = links(renderer.render(document), d, docs);
             if (d.status != null) {
                 int end = html.indexOf("</h1>");
                 String label = "<p class=\"status\">" + badge(d.status)
-                        + (d.note.isEmpty() ? "" : " " + h(d.note)) + "</p>\n";
+                        + (note.isEmpty() ? "" : " " + note) + "</p>\n";
                 html = end < 0 ? label + html : html.substring(0, end + 6) + label + html.substring(end + 6);
             }
             StringBuilder b = new StringBuilder("<div class=\"docs\">\n<nav class=\"docs-nav\" aria-label=\"Pages\">\n")
@@ -171,6 +172,12 @@ public final class SiteBuilder {
         Node next = first.getNext();
         if (next instanceof Paragraph && text(next).startsWith("Status:")) return next;
         return null;
+    }
+
+    /** The note of a rendered status paragraph, its code and links kept: what follows "Status: word." */
+    static String noteHtml(String paragraph) {
+        String inner = paragraph.trim().replaceFirst("^<p>", "").replaceFirst("</p>$", "");
+        return inner.replaceFirst("^Status: \\w+\\.?\\s*", "").trim();
     }
 
     static String badge(String status) {

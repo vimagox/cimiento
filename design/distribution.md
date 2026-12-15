@@ -87,8 +87,9 @@ the person's own account, and SignPath for Windows.
 
 ## Not part of it
 
-App stores (Mac App Store, Microsoft Store, Snap Store), updates, and installing Cimiento's own command line, which is
-[the plan](../PLAN.md#open)'s open question.
+App stores (Mac App Store, Microsoft Store, Snap Store), updates, and installing Cimiento's own command line, which
+comes as a zip on its GitHub Release ([the plan](../PLAN.md#decided)); Homebrew, JBang and a Gradle plugin are not
+available yet.
 
 ## Open questions
 

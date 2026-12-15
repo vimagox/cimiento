@@ -28,8 +28,10 @@ files, and how to use them, are in `brand/`.
 - **A new app is Java 17+** with OpenJFX: `jpackage` needs 14 or later. The command line and any library code stay
   Java 8.
 - **Installers by default**: the system's own when a person runs `package`; CI builds the three.
-- **The libraries come in when they are on Maven Central**, never as sources beside the template. Until then the
-  template holds what does not need them: window and settings, the splash screen, the app's own words, installers.
+- **The libraries come from Maven Central**, never as sources beside the template. A new app uses the released
+  Abanico, Ladrillo and Huella.
+- **The command line is installed from its zip** on the GitHub Release. Homebrew, JBang and a Gradle plugin are not
+  available yet.
 
 ## What a new app holds
 
@@ -42,19 +44,20 @@ my-app/
   gradle/libs.versions.toml   released versions of Abanico, Ladrillo and Huella
   .github/workflows/    build and test on every push; installers on Windows, macOS and Linux
   AGENTS.md, CLAUDE.md  rules for agents, the same words and rules as the family's
-  .mcp.json             Abanico's MCP server, and Cimiento's
+  .mcp.json             Cimiento's MCP server
 ```
 
 What it does on day one:
 
-- **Themes.** Light, dark and high contrast, switched at runtime and remembered. A theme is a stylesheet of looked-up
-  colours (Ladrillo's `-ladrillo-*` variables), so the app's components, Ladrillo's and the workbench follow it. Adding
-  one is a file and a line.
+- **Themes.** Light and dark, switched at runtime and remembered; high contrast is not in 0.1.0. A theme is a
+  stylesheet of looked-up colours (Ladrillo's `-ladrillo-*` variables), so the app's components, Ladrillo's and the
+  workbench follow it. Adding one is a file and a line.
 - **Splash screen.** Shown while the app starts, with the app's icon, name and progress; off with one setting.
 - **Translations.** The app's words in resource bundles, English and Spanish to begin with; Ladrillo's `Words` take the
   app's words first. A missing key is found by a test, not by a person.
-- **Huella on by default.** The app records what a person does, locally and never sent anywhere; a bug report can
-  carry the steps. The recording bar is off until a person turns it on. Passwords are never recorded (Huella's rule).
+- **Huella in the app.** It records what a person does, locally and never sent anywhere. The recording bar and the
+  control for local tools are off until a person turns them on. Passwords are never recorded (Huella's rule). A bug
+  report that carries the steps is not in 0.1.0.
 - **Window and settings.** Place, size and the last view remembered; settings in one place, with a page for them.
 - **Installers.** One task builds the app's installer for the system it runs on (`jpackage`, with a trimmed runtime
   from `jlink`): `.msi` on Windows, `.dmg` on macOS, `.deb` and `.rpm` on Linux. CI builds the three.
@@ -75,13 +78,12 @@ cimiento guide                    the guide for people and agents, the same text
 cimiento mcp                      the commands above as an MCP server
 ```
 
+`new library`, `add component` and `add theme` are not in 0.1.0; they come in a later version.
+
 ## Phases
 
 Each phase ends with the template built and tested in CI on 17, 21 and 25 (the command line also on 8), and a note in
 `design/`.
-
-The order follows what is ready: until Abanico, Ladrillo and Huella are on Maven Central, the phases that do not need
-them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1, the rest of 3, and 4.
 
 ### 0. Set up
 
@@ -128,7 +130,7 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 
 - `new app`, `doctor`, `guide`. Done: the template is inside the jar, so `new app` copies it as it is.
 - `add language` and `package`. Done.
-- `new library`, `add component` (with Abanico), `add theme` (with Ladrillo).
+- `new library`, `add component` (with Abanico), `add theme` (with Ladrillo). Not in 0.1.0; in a later version.
 - Each command tested on a copy of the template: run twice, the second changes nothing. Done for `new app` and
   `add language`; CI makes an app with the command line, adds a language, builds it and makes its installers.
 
@@ -138,11 +140,11 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 - The guide as a resource, the same for people and agents; `AGENTS.md` in a new app points at it. Done.
 - An end-to-end test: an empty folder to an app with a component, a theme and a language, by commands only.
 
-## Waiting on
+## Released
 
-- Releases of Abanico, Ladrillo and Huella on Maven Central. Until then the template holds what does not need them; the
-  command line ships only when it can name released versions.
-- Huella's capture and replay (its phases 3 and 4) before phase 4 here.
+- Cimiento 0.1.0: `co.vimagox.cimiento:cimiento:0.1.0` on Maven Central, installed from `cimiento-0.1.0.zip` on
+  [its GitHub Release](https://github.com/vimagox/cimiento/releases/tag/v0.1.0).
+- A new app uses Abanico 0.2.0, Ladrillo 0.1.0 and Huella 0.1.0, all three from Maven Central.
 
 ## Later, maybe
 
@@ -154,8 +156,6 @@ them come first (0 without the libraries, 5, 2, the app's own part of 3); then 1
 
 ## Open
 
-- **How the command line is installed**: a jar from Maven Central run with a small script, a Gradle plugin (as Abanico's
-  tasks), or both.
 - **Where Huella's recordings go** in a new app: a folder beside the settings, kept for a number of days, or only when a
   person starts one.
 - **One brand or the app's own**: the template ships with a neutral look and a placeholder icon the app replaces, never

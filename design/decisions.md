@@ -5,10 +5,11 @@ What is still open is at the end of [the plan](../PLAN.md#open).
 
 ## 0.1.0: the libraries wired in, at the least that proves them
 
-*2026-12-14.* The first version ships when Abanico, Ladrillo and Huella are on Maven Central, with each wired in at
-the least that shows it works with the others: Ladrillo's components and `Words` with the app's own light and dark
-themes, Huella's recording bar and control behind settings, and the app's own components on Abanico's workbench. It is
-the command line's jar on Maven Central, `co.vimagox.cimiento:cimiento`, and its zip on a GitHub release.
+*2026-12-14.* The first version is built on Abanico 0.2.0, Ladrillo 0.1.0 and Huella 0.1.0 from Maven Central, with
+each wired in at the least that shows it works with the others: Ladrillo's components and `Words` with the app's own
+light and dark themes, Huella's recording bar and control behind settings, and the app's own components on Abanico's
+workbench. It is the command line's jar on Maven Central, `co.vimagox.cimiento:cimiento:0.1.0`, and its zip on a
+GitHub release.
 
 - **Why:** a sound first version sooner, which the next ones build on.
 - **Turned down for 0.1.0:** `new library`, `add component` and `add theme`, high contrast, a bug report with the
@@ -69,10 +70,10 @@ Abanico, Ladrillo and Huella, is Java 8 bytecode.
   libraries run.
 - **Turned down:** Java 8 apps, which would have no `jpackage` and no OpenJFX from Maven.
 
-## The libraries come in when they are on Maven Central
+## The libraries come from Maven Central
 
-*2026-12-13.* Until Abanico, Ladrillo and Huella are released, the template holds what does not need them: window
-and settings, the splash screen, the app's words, installers.
+*2026-12-13.* A new app uses the released versions of Abanico, Ladrillo and Huella from Maven Central, never their
+sources: Abanico 0.2.0, Ladrillo 0.1.0 and Huella 0.1.0.
 
 - **Why:** an app made today must build tomorrow without sources beside it.
 - **Turned down:** included builds of the libraries' sources inside the template.

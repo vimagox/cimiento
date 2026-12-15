@@ -1,9 +1,10 @@
 # The command line
 
-Status: works. `new library`, `add component` and `add theme` wait for the libraries.
+Status: works. `new library`, `add component` and `add theme` are not in 0.1.0; they come in a later version.
 
-`cimiento` is one jar, Java 8 bytecode, with no dependency: `./gradlew :cimiento:installDist` makes
-`cimiento/build/install/cimiento/bin/cimiento` until how it is installed is decided ([the plan](../PLAN.md), Open).
+`cimiento` is one jar, Java 8 bytecode, with no dependency. It is installed from `cimiento-0.1.0.zip` on
+[the GitHub Release](https://github.com/vimagox/cimiento/releases/tag/v0.1.0); from this repository,
+`./gradlew :cimiento:installDist` makes `cimiento/build/install/cimiento/bin/cimiento`.
 
 - **The template is inside the jar.** The `template` task copies `templates/app/` into the resources with `index.txt`
   listing its files, so `new app` makes exactly what CI builds and tests. It is plain file code, and a name that

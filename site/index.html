@@ -12,6 +12,32 @@
     <p class="note">Cimiento 0.1.0: <a href="https://github.com/vimagox/cimiento/releases/tag/v0.1.0">download it</a>, or
       read <a href="docs/guide.html#install">how to install it</a>. Every page on this site says what works today and what
       is still a design.</p>
+    <div class="quickstart">
+      <p class="need">You need Java 8 or later for the command line, and Java 17 or later for the app it makes; without
+        Java 21, the app's first build downloads it.</p>
+      <figure class="terminal">
+        <div class="terminal-bar">
+          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <span>Terminal</span>
+          <div class="terminal-tabs" role="tablist" aria-label="Quick start" hidden>
+            <button type="button" role="tab" id="qs-shell-tab" aria-controls="qs-shell" aria-selected="true">Terminal</button>
+            <button type="button" role="tab" id="qs-agent-tab" aria-controls="qs-agent" aria-selected="false" tabindex="-1">Agent</button>
+          </div>
+          <button class="terminal-copy" type="button" hidden>Copy</button>
+        </div>
+        <pre id="qs-shell" role="tabpanel" aria-labelledby="qs-shell-tab"><code><span class="p">curl -LO https://github.com/vimagox/cimiento/releases/download/v0.1.0/cimiento-0.1.0.zip</span>
+<span class="p">unzip cimiento-0.1.0.zip</span>
+<span class="p">export PATH="$PWD/cimiento-0.1.0/bin:$PATH"</span>
+<span class="p">cimiento new app "Field Notes"</span>
+<span class="p">cd field-notes</span>
+<span class="p">./gradlew :app:run</span>
+<span class="c"># a splash screen, then the main window</span></code></pre>
+        <pre id="qs-agent" role="tabpanel" aria-labelledby="qs-agent-tab" class="terminal-agent"><code><span class="c"># or, in the new app's folder, say this to your coding agent</span>
+<span class="a">Read AGENTS.md, then use Cimiento to add French to this app and translate every key it marks. Run ./gradlew build so the tests check it.</span></code></pre>
+      </figure>
+      <p class="next">Try File &gt; Settings for the language and the theme, then <code>./gradlew :workbench:run</code>
+        for the app's components in their variants. <a href="docs/guide.html">The guide</a> is the next step.</p>
+    </div>
   </div>
 </section>
 
@@ -60,3 +86,40 @@
       and the part everything else stands on.</p>
   </div>
 </section>
+
+<script>
+document.querySelectorAll('.terminal').forEach(function (t) {
+  var list = t.querySelector('[role=tablist]');
+  var tabs = t.querySelectorAll('[role=tab]');
+  var panels = t.querySelectorAll('[role=tabpanel]');
+  function show(i) {
+    tabs.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+    panels.forEach(function (p, j) { p.hidden = j !== i; });
+  }
+  if (list && tabs.length) {
+    var title = t.querySelector('.terminal-bar > span');
+    if (title) title.hidden = true;
+    list.hidden = false;
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        show(n); tabs[n].focus();
+      });
+    });
+    show(0);
+  }
+  var copy = t.querySelector('.terminal-copy');
+  if (!copy || !navigator.clipboard) return;
+  copy.hidden = false;
+  copy.addEventListener('click', function () {
+    var panel = t.querySelector('[role=tabpanel]:not([hidden])') || t;
+    var text = Array.prototype.map.call(panel.querySelectorAll('.p, .a'), function (l) { return l.textContent; }).join('\n');
+    navigator.clipboard.writeText(text).then(function () {
+      copy.textContent = 'Copied';
+      setTimeout(function () { copy.textContent = 'Copy'; }, 1500);
+    });
+  });
+});
+</script>

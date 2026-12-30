@@ -30,7 +30,7 @@ import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
 
 /**
- * Writes the site, served at vimagox.co/cimiento/ (every link is relative, so anywhere):
+ * Writes the site, served at vimagox.dev/cimiento/ (every link is relative, so anywhere):
  *
  * <ul>
  * <li>{@code index.html}: {@code site/index.html} in {@code site/template.html}.</li>
@@ -44,7 +44,7 @@ import org.commonmark.renderer.html.HtmlRenderer;
  */
 public final class SiteBuilder {
 
-    static final String URL = "https://vimagox.co/cimiento/";
+    static final String URL = "https://vimagox.dev/cimiento/";
     static final String REPO = "https://github.com/vimagox/cimiento";
     static final String NAME = "Cimiento";
     static final String DESCRIPTION = "Cimiento is the opinionated starting point for JavaFX apps: a template and a "

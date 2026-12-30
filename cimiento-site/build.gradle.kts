@@ -1,4 +1,4 @@
-// The site, vimagox.co/cimiento: ./gradlew :cimiento-site:site writes it to cimiento-site/build/site.
+// The site, vimagox.dev/cimiento: ./gradlew :cimiento-site:site writes it to cimiento-site/build/site.
 plugins {
     id("cimiento-java")
 }

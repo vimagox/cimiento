@@ -17,7 +17,7 @@ GitHub release.
 
 ## The site shows what works and what is a design
 
-*2026-12-14.* Every page on vimagox.co/cimiento says its status: **works** (built, tested in CI, written as
+*2026-12-14.* Every page on vimagox.dev/cimiento says its status: **works** (built, tested in CI, written as
 instructions), **next** (being designed now), **planned** (decided, not started) or **idea**. Designs are written
 here before they are built, so they can be read and argued about as pages.
 

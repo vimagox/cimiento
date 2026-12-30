@@ -29,7 +29,7 @@ cd field-notes
 
 The first run downloads Gradle and the app's libraries, then a splash screen shows and the main window opens. Try
 File > Settings for the language and the light and dark themes, then `./gradlew :workbench:run` for the app's
-components in their variants. [The guide](https://vimagox.co/cimiento/docs/guide.html) is the next step.
+components in their variants. [The guide](https://vimagox.dev/cimiento/docs/guide.html) is the next step.
 
 With an agent: in the new app's folder, say this to your coding agent.
 

@@ -28,7 +28,7 @@ configure<PublishingExtension> {
         pom {
             name.set("Cimiento")
             description.set(provider { project.description })
-            url.set("https://vimagox.co/cimiento/")
+            url.set("https://vimagox.dev/cimiento/")
             inceptionYear.set("2026")
             licenses {
                 license {

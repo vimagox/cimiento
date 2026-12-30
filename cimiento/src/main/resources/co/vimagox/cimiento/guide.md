@@ -94,14 +94,14 @@ AGENTS.md, CLAUDE.md  the rules for agents working on the app
 - **Slow work at start** goes in `App.init`, which reports its progress to the splash screen.
 - **Looks** go in `app.css`, with JavaFX's looked-up colours. Light and dark themes switch at once from the settings
   page; each is a stylesheet in `themes/` that sets those colours.
-- **Components** come from [Ladrillo](https://vimagox.co/ladrillo/), which follows the theme and writes its few words
+- **Components** come from [Ladrillo](https://vimagox.dev/ladrillo/), which follows the theme and writes its few words
   in the app's language. The app's own go in `components/`, each shown in its variants and themes on
-  [Abanico](https://vimagox.co/abanico/)'s workbench (`./gradlew :workbench:run`), where
+  [Abanico](https://vimagox.dev/abanico/)'s workbench (`./gradlew :workbench:run`), where
   `./gradlew :workbench:abanicoCheck` checks every one. Ladrillo's components are there too, after the app's own, to look at before using one. A person can accept a whole
   component there once it looks right; the acceptance records their name from `-Papprover="Your Name"` (or
   `approver=Your Name` in `~/.gradle/gradle.properties`), else this computer's user name, which a public repository
   would publish.
-- **Recordings**: [Huella](https://vimagox.co/huella/) records what the person does as steps, on their machine. Its
+- **Recordings**: [Huella](https://vimagox.dev/huella/) records what the person does as steps, on their machine. Its
   recording bar (Shortcut+Shift+R) and its control for local tools are settings, off until the person turns them on.
   A test can play a recorded `.huella` script in the main window.
 - **Installers**: `cimiento package` (or `./gradlew :app:package`) makes the one for this system (`.dmg`, `.msi`, `.deb` and `.rpm`), with a
